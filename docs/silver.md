@@ -199,20 +199,32 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 | unidade_nao_padronizada | 8.971 |
 | acima_limite_analitico | 18 |
 | invalida | 21 |
-
 ## 9. Limitações e pendências
 
 - Os valores ausentes não são imputados.
 - A validade estrutural não garante a veracidade epidemiológica das informações.
 - A categoria Ignorado deve ser considerada separadamente na elaboração dos indicadores.
-- Os registros não foram submetidos a uma deduplicação de casos.
-- Os arquivos de 2026 representam um ano ainda incompleto.
-- A atualização de arquivos Bronze exige reprocessamento deliberado.
-- Os dados não são distribuídos pelo GitHub, sendo necessário produzi-los localmente.
-- A presença de metadados versionados sem os respectivos Parquets locais exige tratamento antes da regeneração dos arquivos.
-- O teste completo de reexecução do notebook permanece pendente.
-- A ratificação das regras e os testes independentes da equipe permanecem pendentes.
+- Os registros não foram submetidos à deduplicação de casos.
+- Os arquivos de 2026 representam um ano incompleto.
+- A atualização da Bronze exige reprocessamento deliberado.
+- Os arquivos de dados são produzidos localmente e não são distribuídos pelo GitHub.
+- A regeneração da Silver foi validada para 2019 em ambiente Linux.
+- A compatibilidade com Windows permanece pendente de validação.
+- A ratificação do contrato de dados e os testes independentes da equipe permanecem pendentes.
 
 ## 10. Integração com a camada Gold
 
 A camada Gold utilizará exclusivamente os dados tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
+### 5.1. Reexecução e regeneração
+
+O pipeline verifica a existência dos arquivos Parquet e seus respectivos metadados antes do processamento.
+
+Arquivos existentes e íntegros são reutilizados, evitando processamento redundante. Quando existem metadados, mas o Parquet correspondente está ausente, os dados são regenerados a partir da Bronze.
+
+Arquivos Parquet sem metadados ou com falhas de integridade exigem verificação manual.
+
+### 5.2. Validação da quantidade de registros
+
+A quantidade esperada de registros é obtida dinamicamente dos relatórios `metadata/qualidade_ANO.json`, eliminando a dependência de contagens fixas no código.
+
+As contagens anuais e consolidadas são comparadas com os resultados do perfilamento da Silver.

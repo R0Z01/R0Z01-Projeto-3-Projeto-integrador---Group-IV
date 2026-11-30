@@ -4,12 +4,12 @@ Branch: feature/silver-pipeline
 Referência da revisão: commit da80d11
 Objetivo: garantir a reprodutibilidade, a qualidade e a integração da Silver antes da Sprint 3.
 P0 — Bloqueios antes do merge
-- [ ] FIX-01 — Permitir a regeneração da Silver em outra máquina (JR)
+- [x] FIX-01 — Permitir a regeneração da Silver em outra máquina (JR)
   - Corrigir o tratamento dos metadados existentes quando os Parquets locais não existem (células 31, 32 e 34).
   - Preservar os relatórios anteriores até a validação das novas saídas; não sobrescrever dados silenciosamente.
   - Diferenciar regeneração autorizada, saídas incompletas e arquivos corrompidos.
   - Aceite: um clone com Bronze válida e metadados versionados, mas sem Parquets, consegue gerar a Silver.
-- [ ] FIX-02 — Remover a contagem fixa de registros (JR)
+- [x] FIX-02 — Remover a contagem fixa de registros (JR)
   - Substituir 4_694_883 na célula 19 por uma contagem esperada calculada a partir dos metadados válidos da Bronze.
   - Conferir os campos disponíveis nos JSONs anuais e a correspondência com os arquivos de origem (nome e SHA-256).
   - Aceite: uma nova versão da Bronze com contagem diferente pode ser processada sem editar a constante.
@@ -27,11 +27,11 @@ P0 — Bloqueios antes do merge
   - Comparar amostras de registros transformados com a Bronze e verificar os mapeamentos, além das métricas agregadas.
   - Aceite: resultados documentados, divergências resolvidas e revisão da dupla concluída.
 P1 — Documentação e configuração
-- [ ] FIX-06 — Atualizar o README (JR)
+- [x] FIX-06 — Atualizar o README (JR)
   - Acrescentar a descrição e os resultados da Silver; vincular docs/silver.md.
   - Corrigir blocos Markdown, remover itens informais da lista de ferramentas e incluir instruções para Linux e Windows.
   - Explicar a ordem de execução, a obtenção dos dados locais e o procedimento de regeneração.
-- [ ] FIX-07 — Revisar a configuração inicial da Bronze (JR)
+- [x] FIX-07 — Revisar a configuração inicial da Bronze (JR)
   - Definir AUTORIZAR_DOWNLOAD = False e selecionar todos os anos por padrão (ANOS.copy()).
   - Documentar como autorizar os downloads e verificar o comportamento quando há arquivos existentes.
 - [ ] FIX-08 — Documentar e conferir o ambiente Python (JR + PJ)
@@ -39,7 +39,7 @@ P1 — Documentação e configuração
   - Revisar requirements.txt, a instalação em ambiente virtual e a seleção do kernel em Linux e Windows.
   - Remover referências a caminhos absolutos de uma máquina, caso existam no notebook.
 P2 — Higiene do repositório
-- [ ] FIX-09 — Remover o arquivo acidental h origin main (JR)
+- [x] FIX-09 — Remover o arquivo acidental h origin main (JR)
   - Confirmar que o arquivo não possui função no projeto antes de removê-lo.
 - [ ] FIX-10 — Revisar as saídas dos notebooks (JR)
   - Limpar saídas que exibam registros individuais de saúde ou informações locais desnecessárias.
