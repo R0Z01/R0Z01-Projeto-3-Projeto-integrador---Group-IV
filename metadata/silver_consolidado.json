@@ -1,0 +1,1028 @@
+{
+    "schema_versao": 1,
+    "contrato_versao": "1.1",
+    "etapa": "silver",
+    "gerado_em_utc": "2026-11-30T04:06:12.410175+00:00",
+    "anos_processados": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+    ],
+    "total_arquivos": 8,
+    "total_colunas": 14,
+    "total_row_groups": 51,
+    "compressao": "snappy",
+    "metricas_gerais": {
+        "registros_entrada": 4694883,
+        "registros_saida": 4694883,
+        "registros_descartados": 0,
+        "idades_analiticas_validas": 4694844,
+        "idades_analiticas_nulas": 39,
+        "datas_comparaveis": 4694883,
+        "inconsistencias_cronologicas": 0
+    },
+    "metricas_colunas": {
+        "data_notificacao": {
+            "registros": 4694883,
+            "validos": 4694883,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "data_primeiros_sintomas": {
+            "registros": 4694883,
+            "validos": 4694883,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "uf_notificacao": {
+            "registros": 4694883,
+            "validos": 4684263,
+            "ausentes": 10620,
+            "invalidos": 0
+        },
+        "sexo": {
+            "registros": 4694883,
+            "validos": 4694883,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "idade": {
+            "registros": 4694883,
+            "validos": 4694862,
+            "ausentes": 0,
+            "invalidos": 21
+        },
+        "unidade_idade": {
+            "registros": 4694883,
+            "validos": 4694883,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "classificacao_final": {
+            "registros": 4694883,
+            "validos": 4518079,
+            "ausentes": 176804,
+            "invalidos": 0
+        },
+        "hospitalizacao": {
+            "registros": 4694883,
+            "validos": 4575458,
+            "ausentes": 119425,
+            "invalidos": 0
+        },
+        "internacao_uti": {
+            "registros": 4694883,
+            "validos": 4090101,
+            "ausentes": 604782,
+            "invalidos": 0
+        },
+        "evolucao": {
+            "registros": 4694883,
+            "validos": 4355608,
+            "ausentes": 339275,
+            "invalidos": 0
+        }
+    },
+    "qualidade_idade": {
+        "valida": 4685873,
+        "unidade_nao_padronizada": 8971,
+        "acima_limite_analitico": 18,
+        "invalida": 21
+    },
+    "armazenamento": {
+        "bronze_bytes": 5039870976,
+        "silver_bytes": 30404065,
+        "reducao_percentual": 99.3967
+    },
+    "duracao_processamento_segundos": 33.9,
+    "regras_idade": {
+        "limite_analitico": 120,
+        "limite_valor": 150
+    },
+    "esquema": [
+        {
+            "coluna": "data_notificacao",
+            "tipo": "date32[day]",
+            "nullable": true
+        },
+        {
+            "coluna": "data_primeiros_sintomas",
+            "tipo": "date32[day]",
+            "nullable": true
+        },
+        {
+            "coluna": "uf_notificacao",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "sexo",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "idade",
+            "tipo": "int16",
+            "nullable": true
+        },
+        {
+            "coluna": "unidade_idade",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "classificacao_final",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "hospitalizacao",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "internacao_uti",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "evolucao",
+            "tipo": "string",
+            "nullable": true
+        },
+        {
+            "coluna": "idade_anos",
+            "tipo": "double",
+            "nullable": true
+        },
+        {
+            "coluna": "qualidade_idade",
+            "tipo": "string",
+            "nullable": false
+        },
+        {
+            "coluna": "ano_fonte",
+            "tipo": "int16",
+            "nullable": false
+        },
+        {
+            "coluna": "arquivo_origem",
+            "tipo": "string",
+            "nullable": false
+        }
+    ],
+    "validacoes": [
+        {
+            "ano": 2019,
+            "registros": 48941,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2020,
+            "registros": 1206920,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2021,
+            "registros": 1745672,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2022,
+            "registros": 560577,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2023,
+            "registros": 279453,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2024,
+            "registros": 267986,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2025,
+            "registros": 336435,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        },
+        {
+            "ano": 2026,
+            "registros": 248899,
+            "colunas": 14,
+            "sha256_validado": true,
+            "esquema_validado": true,
+            "dominios_validados": true,
+            "metricas_validadas": true,
+            "rastreabilidade_validada": true,
+            "status": "aprovado"
+        }
+    ],
+    "arquivos": [
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2019,
+            "arquivo_bronze": "INFLUD19-23-03-2026.csv",
+            "sha256_bronze": "f6de547c1234e2de4d65f830606849a006346e50b32106bd635714665100134a",
+            "arquivo_silver": "srag_2019.parquet",
+            "sha256_silver": "cf22d951fd97f50bcf744cbd1a880f57accbe03aa5c34a77a049aea81ec9c1a8",
+            "tamanho_bytes": 316011,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 1,
+            "row_groups": 1,
+            "inicio_utc": "2026-11-30T03:56:41.739960+00:00",
+            "fim_utc": "2026-11-30T03:56:42.123410+00:00",
+            "duracao_segundos": 0.38,
+            "metricas_gerais": {
+                "registros_entrada": 48941,
+                "registros_saida": 48941,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 48941,
+                "idades_analiticas_nulas": 0,
+                "datas_comparaveis": 48941,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 48941,
+                    "validos": 48941,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 48941,
+                    "validos": 48941,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 48941,
+                    "validos": 48899,
+                    "ausentes": 42,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 48941,
+                    "validos": 48941,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 48941,
+                    "validos": 48941,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "unidade_idade": {
+                    "registros": 48941,
+                    "validos": 48941,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 48941,
+                    "validos": 47915,
+                    "ausentes": 1026,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 48941,
+                    "validos": 48666,
+                    "ausentes": 275,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 48941,
+                    "validos": 47376,
+                    "ausentes": 1565,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 48941,
+                    "validos": 46072,
+                    "ausentes": 2869,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 48788,
+                "unidade_nao_padronizada": 153
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2020,
+            "arquivo_bronze": "INFLUD20-23-03-2026.csv",
+            "sha256_bronze": "75fd5cf13befd9712252f67fd92745d7c4638274db21b79a829b6682f7b67e50",
+            "arquivo_silver": "srag_2020.parquet",
+            "sha256_silver": "22eed316db0d1bcb2745849996c679bdb33e659e60d0033d9d063f5994210b9a",
+            "tamanho_bytes": 7857100,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 13,
+            "row_groups": 13,
+            "inicio_utc": "2026-11-30T04:00:36.725190+00:00",
+            "fim_utc": "2026-11-30T04:00:45.567873+00:00",
+            "duracao_segundos": 8.84,
+            "metricas_gerais": {
+                "registros_entrada": 1206920,
+                "registros_saida": 1206920,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 1206911,
+                "idades_analiticas_nulas": 9,
+                "datas_comparaveis": 1206920,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 1206920,
+                    "validos": 1206920,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 1206920,
+                    "validos": 1206920,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 1206920,
+                    "validos": 1201131,
+                    "ausentes": 5789,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 1206920,
+                    "validos": 1206920,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 1206920,
+                    "validos": 1206916,
+                    "ausentes": 0,
+                    "invalidos": 4
+                },
+                "unidade_idade": {
+                    "registros": 1206920,
+                    "validos": 1206920,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 1206920,
+                    "validos": 1174058,
+                    "ausentes": 32862,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 1206920,
+                    "validos": 1177851,
+                    "ausentes": 29069,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 1206920,
+                    "validos": 1039636,
+                    "ausentes": 167284,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 1206920,
+                    "validos": 1130398,
+                    "ausentes": 76522,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 1206303,
+                "unidade_nao_padronizada": 608,
+                "acima_limite_analitico": 5,
+                "invalida": 4
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2021,
+            "arquivo_bronze": "INFLUD21-23-03-2026.csv",
+            "sha256_bronze": "c64f07dbd4a95b85c29b1c6d2a97d560d65b0604a1b2bf91ed4bae5ad4c379cf",
+            "arquivo_silver": "srag_2021.parquet",
+            "sha256_silver": "d12cdcd5125fbcfee68f4290e32f2397c810d64f2c1ce8b22ae7b99b09a70495",
+            "tamanho_bytes": 11249503,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 18,
+            "row_groups": 18,
+            "inicio_utc": "2026-11-30T04:00:47.063908+00:00",
+            "fim_utc": "2026-11-30T04:00:59.573660+00:00",
+            "duracao_segundos": 12.51,
+            "metricas_gerais": {
+                "registros_entrada": 1745672,
+                "registros_saida": 1745672,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 1745660,
+                "idades_analiticas_nulas": 12,
+                "datas_comparaveis": 1745672,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 1745672,
+                    "validos": 1745672,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 1745672,
+                    "validos": 1745672,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 1745672,
+                    "validos": 1741556,
+                    "ausentes": 4116,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 1745672,
+                    "validos": 1745672,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 1745672,
+                    "validos": 1745665,
+                    "ausentes": 0,
+                    "invalidos": 7
+                },
+                "unidade_idade": {
+                    "registros": 1745672,
+                    "validos": 1745672,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 1745672,
+                    "validos": 1674531,
+                    "ausentes": 71141,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 1745672,
+                    "validos": 1698814,
+                    "ausentes": 46858,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 1745672,
+                    "validos": 1509605,
+                    "ausentes": 236067,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 1745672,
+                    "validos": 1603022,
+                    "ausentes": 142650,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 1744595,
+                "unidade_nao_padronizada": 1065,
+                "invalida": 7,
+                "acima_limite_analitico": 5
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2022,
+            "arquivo_bronze": "INFLUD22-23-03-2026.csv",
+            "sha256_bronze": "57250ce92b916b4f929f21e61c6ea35d3bbdaca3d8e7113c8959272292c8a320",
+            "arquivo_silver": "srag_2022.parquet",
+            "sha256_silver": "6f9fc3865f9a1b37a004cf2de4782996248bda8fa0b93fab586a42705dc095d3",
+            "tamanho_bytes": 3652893,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 6,
+            "row_groups": 6,
+            "inicio_utc": "2026-11-30T04:00:59.938936+00:00",
+            "fim_utc": "2026-11-30T04:01:03.951997+00:00",
+            "duracao_segundos": 4.01,
+            "metricas_gerais": {
+                "registros_entrada": 560577,
+                "registros_saida": 560577,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 560573,
+                "idades_analiticas_nulas": 4,
+                "datas_comparaveis": 560577,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 560577,
+                    "validos": 560577,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 560577,
+                    "validos": 560577,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 560577,
+                    "validos": 560093,
+                    "ausentes": 484,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 560577,
+                    "validos": 560577,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 560577,
+                    "validos": 560576,
+                    "ausentes": 0,
+                    "invalidos": 1
+                },
+                "unidade_idade": {
+                    "registros": 560577,
+                    "validos": 560577,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 560577,
+                    "validos": 532700,
+                    "ausentes": 27877,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 560577,
+                    "validos": 542903,
+                    "ausentes": 17674,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 560577,
+                    "validos": 477032,
+                    "ausentes": 83545,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 560577,
+                    "validos": 515971,
+                    "ausentes": 44606,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 559276,
+                "unidade_nao_padronizada": 1297,
+                "acima_limite_analitico": 3,
+                "invalida": 1
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2023,
+            "arquivo_bronze": "INFLUD23-23-03-2026.csv",
+            "sha256_bronze": "639b748fb2838336bbaf0882608159790274734b21abdb02b303ee6076bb5e4a",
+            "arquivo_silver": "srag_2023.parquet",
+            "sha256_silver": "1353a018be35de8e00721d62ace39cc498bbd0002c736611d6776db966b4fa2b",
+            "tamanho_bytes": 1793801,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 3,
+            "row_groups": 3,
+            "inicio_utc": "2026-11-30T04:01:04.138153+00:00",
+            "fim_utc": "2026-11-30T04:01:06.148445+00:00",
+            "duracao_segundos": 2.01,
+            "metricas_gerais": {
+                "registros_entrada": 279453,
+                "registros_saida": 279453,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 279446,
+                "idades_analiticas_nulas": 7,
+                "datas_comparaveis": 279453,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 279453,
+                    "validos": 279453,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 279453,
+                    "validos": 279453,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 279453,
+                    "validos": 279306,
+                    "ausentes": 147,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 279453,
+                    "validos": 279453,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 279453,
+                    "validos": 279449,
+                    "ausentes": 0,
+                    "invalidos": 4
+                },
+                "unidade_idade": {
+                    "registros": 279453,
+                    "validos": 279453,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 279453,
+                    "validos": 271071,
+                    "ausentes": 8382,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 279453,
+                    "validos": 271896,
+                    "ausentes": 7557,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 279453,
+                    "validos": 246383,
+                    "ausentes": 33070,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 279453,
+                    "validos": 265473,
+                    "ausentes": 13980,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 278087,
+                "unidade_nao_padronizada": 1359,
+                "invalida": 4,
+                "acima_limite_analitico": 3
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2024,
+            "arquivo_bronze": "INFLUD24-23-03-2026.csv",
+            "sha256_bronze": "b516f6eae61203dae757c3fef0f46a8b61f9de202199c7b8e682212a0d94a8a4",
+            "arquivo_silver": "srag_2024.parquet",
+            "sha256_silver": "ef0ebc99cee22609dc652bfc6b64bb6308fd8c2bace78c74a3b57516061cfabd",
+            "tamanho_bytes": 1731960,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 3,
+            "row_groups": 3,
+            "inicio_utc": "2026-11-30T04:01:06.325606+00:00",
+            "fim_utc": "2026-11-30T04:01:08.256097+00:00",
+            "duracao_segundos": 1.93,
+            "metricas_gerais": {
+                "registros_entrada": 267986,
+                "registros_saida": 267986,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 267982,
+                "idades_analiticas_nulas": 4,
+                "datas_comparaveis": 267986,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 267986,
+                    "validos": 267986,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 267986,
+                    "validos": 267986,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 267986,
+                    "validos": 267980,
+                    "ausentes": 6,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 267986,
+                    "validos": 267986,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 267986,
+                    "validos": 267982,
+                    "ausentes": 0,
+                    "invalidos": 4
+                },
+                "unidade_idade": {
+                    "registros": 267986,
+                    "validos": 267986,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 267986,
+                    "validos": 258898,
+                    "ausentes": 9088,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 267986,
+                    "validos": 262183,
+                    "ausentes": 5803,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 267986,
+                    "validos": 241691,
+                    "ausentes": 26295,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 267986,
+                    "validos": 253077,
+                    "ausentes": 14909,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 266624,
+                "unidade_nao_padronizada": 1358,
+                "invalida": 4
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2025,
+            "arquivo_bronze": "INFLUD25-16-11-2026.csv",
+            "sha256_bronze": "102f4a7a291f5630aba672d9c1938942c3a1fb623469c81dd4f1d1093e037a7f",
+            "arquivo_silver": "srag_2025.parquet",
+            "sha256_silver": "3d1461ebba0f856c0c4477973926d51dc2e6224e36e5bcedd1ab0fccca310006",
+            "tamanho_bytes": 2175054,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 4,
+            "row_groups": 4,
+            "inicio_utc": "2026-11-30T04:01:08.478654+00:00",
+            "fim_utc": "2026-11-30T04:01:10.929298+00:00",
+            "duracao_segundos": 2.45,
+            "metricas_gerais": {
+                "registros_entrada": 336435,
+                "registros_saida": 336435,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 336433,
+                "idades_analiticas_nulas": 2,
+                "datas_comparaveis": 336435,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 336435,
+                    "validos": 336435,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 336435,
+                    "validos": 336435,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 336435,
+                    "validos": 336424,
+                    "ausentes": 11,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 336435,
+                    "validos": 336435,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 336435,
+                    "validos": 336434,
+                    "ausentes": 0,
+                    "invalidos": 1
+                },
+                "unidade_idade": {
+                    "registros": 336435,
+                    "validos": 336435,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 336435,
+                    "validos": 327759,
+                    "ausentes": 8676,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 336435,
+                    "validos": 329701,
+                    "ausentes": 6734,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 336435,
+                    "validos": 304471,
+                    "ausentes": 31964,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 336435,
+                    "validos": 321223,
+                    "ausentes": 15212,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 334708,
+                "unidade_nao_padronizada": 1725,
+                "acima_limite_analitico": 1,
+                "invalida": 1
+            },
+            "status": "validado_tecnicamente"
+        },
+        {
+            "schema_versao": 1,
+            "contrato_versao": "1.1",
+            "ano": 2026,
+            "arquivo_bronze": "INFLUD26-16-11-2026.csv",
+            "sha256_bronze": "b51a10cd50151844551e628d4389c7b148fa5f4d55fa211072c6554a24b673fb",
+            "arquivo_silver": "srag_2026.parquet",
+            "sha256_silver": "4e940295e95186eba7b1bf63092fdd3fdd495c5e056b5a0c539bc8454a18323f",
+            "tamanho_bytes": 1627743,
+            "compressao": "snappy",
+            "total_colunas": 14,
+            "total_blocos": 3,
+            "row_groups": 3,
+            "inicio_utc": "2026-11-30T04:01:11.093728+00:00",
+            "fim_utc": "2026-11-30T04:01:12.868620+00:00",
+            "duracao_segundos": 1.77,
+            "metricas_gerais": {
+                "registros_entrada": 248899,
+                "registros_saida": 248899,
+                "registros_descartados": 0,
+                "idades_analiticas_validas": 248898,
+                "idades_analiticas_nulas": 1,
+                "datas_comparaveis": 248899,
+                "inconsistencias_cronologicas": 0
+            },
+            "metricas_colunas": {
+                "data_notificacao": {
+                    "registros": 248899,
+                    "validos": 248899,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "data_primeiros_sintomas": {
+                    "registros": 248899,
+                    "validos": 248899,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "uf_notificacao": {
+                    "registros": 248899,
+                    "validos": 248874,
+                    "ausentes": 25,
+                    "invalidos": 0
+                },
+                "sexo": {
+                    "registros": 248899,
+                    "validos": 248899,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "idade": {
+                    "registros": 248899,
+                    "validos": 248899,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "unidade_idade": {
+                    "registros": 248899,
+                    "validos": 248899,
+                    "ausentes": 0,
+                    "invalidos": 0
+                },
+                "classificacao_final": {
+                    "registros": 248899,
+                    "validos": 231147,
+                    "ausentes": 17752,
+                    "invalidos": 0
+                },
+                "hospitalizacao": {
+                    "registros": 248899,
+                    "validos": 243444,
+                    "ausentes": 5455,
+                    "invalidos": 0
+                },
+                "internacao_uti": {
+                    "registros": 248899,
+                    "validos": 223907,
+                    "ausentes": 24992,
+                    "invalidos": 0
+                },
+                "evolucao": {
+                    "registros": 248899,
+                    "validos": 220372,
+                    "ausentes": 28527,
+                    "invalidos": 0
+                }
+            },
+            "qualidade_idade": {
+                "valida": 247492,
+                "unidade_nao_padronizada": 1406,
+                "acima_limite_analitico": 1
+            },
+            "status": "validado_tecnicamente"
+        }
+    ],
+    "status": "validado_tecnicamente"
+}
