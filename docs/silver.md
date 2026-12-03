@@ -2,178 +2,191 @@
 
 ## 1. Identificação
 
-- Projeto: Projeto Integrador — Group IV
-- Arquitetura: Medallion
-- Camada: Silver
-- Sprint: 02
-- Contrato de dados: versão 1.1
-- Período: 2019–2026
-- Implementação: `notebooks/02_silver.ipynb`
-- Status: validado tecnicamente, sujeito à ratificação da equipe.
+- **Projeto:** Projeto Integrador — Group IV
+- **Arquitetura:** Medallion
+- **Camada:** Silver
+- **Sprint:** 02
+- **Contrato de dados:** versão 1.1
+- **Período:** 2019–2026
+- **Implementação:** `notebooks/02_silver.ipynb`
+- **Referência normativa:** Dicionário de Dados SIVEP-Gripe / OpenDataSUS (SRAG 2019–2026)
+- **Status:** validado tecnicamente, sujeito à ratificação da equipe.
 
 ## 2. Objetivo
 
-Transformar os dados brutos provenientes da camada Bronze em registros estruturados e padronizados, garantindo qualidade, integridade, rastreabilidade e eficiência de armazenamento.
+Transformar os dados brutos provenientes da camada Bronze em registros estruturados, tipados e padronizados, garantindo qualidade, integridade, rastreabilidade e eficiência de armazenamento para o consumo analítico da camada Gold.
 
 ## 3. Contrato de dados
 
-| Coluna Bronze | Coluna Silver | Tipo PyArrow |
-|---|---|---|
-| DT_NOTIFIC | data_notificacao | date32 |
-| DT_SIN_PRI | data_primeiros_sintomas | date32 |
-| SG_UF_NOT | uf_notificacao | string |
-| CS_SEXO | sexo | string |
-| NU_IDADE_N | idade | int16 |
-| TP_IDADE | unidade_idade | string |
-| CLASSI_FIN | classificacao_final | string |
-| HOSPITAL | hospitalizacao | string |
-| UTI | internacao_uti | string |
-| EVOLUCAO | evolucao | string |
-| Derivada | idade_anos | float64 |
-| Derivada | qualidade_idade | string |
-| Metadados | ano_fonte | int16 |
-| Metadados | arquivo_origem | string |
+A seleção de colunas da camada Bronze prioriza as variáveis essenciais para os indicadores epidemiológicos de perfil demográfico, gravidade clínica, hospitalização, etiologia e série temporal na camada Gold, reduzindo o volume bruto para 14 atributos padronizados.
+
+| Coluna Bronze | Coluna Silver | Tipo PyArrow | Justificativa de seleção |
+|---|---|---|---|
+| `DT_NOTIFIC` | `data_notificacao` | `date32` | Eixo temporal principal de notificação e particionamento anual. |
+| `DT_SIN_PRI` | `data_primeiros_sintomas` | `date32` | Referência epidemiológica real do início do quadro clínico. |
+| `SG_UF_NOT` | `uf_notificacao` | `string` | Dimensão geográfica para agregação estadual. |
+| `CS_SEXO` | `sexo` | `string` | Estratificação demográfica básica. |
+| `NU_IDADE_N` | `idade` | `int16` | Valor numérico bruto validado da idade na notificação. |
+| `TP_IDADE` | `unidade_idade` | `string` | Unidade de medida da idade (dias, meses ou anos). |
+| `CLASSI_FIN` | `classificacao_final` | `string` | Diagnóstico etiológico final do caso (Influenza, COVID-19, etc.). |
+| `HOSPITAL` | `hospitalizacao` | `string` | Indicador de gravidade e demanda hospitalar. |
+| `UTI` | `internacao_uti` | `string` | Indicador de gravidade crítica e ocupação de leitos intensivos. |
+| `EVOLUCAO` | `evolucao` | `string` | Desfecho clínico do paciente (cura ou óbito) para cálculo de letalidade. |
+| *Derivada* | `idade_anos` | `float64` | Idade normalizada em anos contínuos para análises estatísticas homogêneas. |
+| *Derivada* | `qualidade_idade` | `string` | Auditoria granular de anomalias e padronização etária. |
+| *Metadados* | `ano_fonte` | `int16` | Rastreabilidade do ano de referência do lote de origem. |
+| *Metadados* | `arquivo_origem` | `string` | Rastreabilidade exata do arquivo CSV bruto da camada Bronze. |
 
 As colunas `qualidade_idade`, `ano_fonte` e `arquivo_origem` não admitem valores nulos.
 
-## 4. Regras de transformação
+## 4. Regras de transformação e taxonomia de qualidade
 
-### 4.1. Datas
+### 4.1. Distinção entre Ausente, Ignorado e Inválido
 
-As datas são convertidas para o tipo date32, removendo informações de horário e preservando a data correspondente em UTC.
+Para preservar a fidedignidade epidemiológica sem introduzir vieses de preenchimento, os valores não conformes ou omissos são classificados e tratados em três categorias distintas:
 
-São aceitos os formatos:
+| Classificação | Definição conceitual | Exemplos no SRAG | Tratamento na Silver | Justificativa |
+|---|---|---|---|---|
+| **Ausente** | Campo vazio (`NaN`, `null`, string vazia) na ficha de origem por falta de preenchimento ou não aplicabilidade ao fluxo do caso. | `UTI` vazio quando `HOSPITAL = 2` (Não); `DT_SIN_PRI` em branco. | Representado como `null` (nulo nativo PyArrow). Não há imputação. | Imputar valores clínicos ou datas distorceria taxas reais de cobertura e gravidade. |
+| **Ignorado** | Valor explicitamente registrado pelo notificante indicando desconhecimento da informação no momento da investigação. | Código `9` em `HOSPITAL`, `UTI` ou `EVOLUCAO`; código `I` em `CS_SEXO`. | Mapeado para a categoria explícita `"Ignorado"`, mantida separada de `null`. | Em vigilância epidemiológica, o desconhecimento declarado é um indicador de qualidade da investigação distinto da omissão de campo. |
+| **Inválido** | Valor preenchido na origem, porém fora do domínio oficial do dicionário SIVEP-Gripe, malformado ou fora dos limites operacionais. | `CLASSI_FIN = 8`; `EVOLUCAO = 5`; `CS_SEXO = "X"`; `NU_IDADE_N < 0` ou `> 150`; data `"32/13/2020"`. | Convertido para `null` (e sinalizado em `qualidade_idade` quando aplicável). | Impede que erros de digitação ou corrupção de encoding contaminem agregações e filtros na Gold. |
 
-- DD/MM/AAAA
-- AAAA-MM-DD
-- Timestamp ISO 8601 no formato AAAA-MM-DDTHH:MM:SS.sssZ
+### 4.2. Datas
 
-Datas inválidas ou ausentes são representadas como valores nulos.
+As datas são convertidas para o tipo `date32`, removendo informações de horário e preservando a data correspondente em UTC.
 
-### 4.2. Variáveis categóricas
+- **Formatos aceitos:**
+  - `DD/MM/AAAA`
+  - `AAAA-MM-DD`
+  - Timestamp ISO 8601 no formato `AAAA-MM-DDTHH:MM:SS.sssZ`
+- **Justificativa:** Os arquivos anuais do OpenDataSUS alternam entre formatos brasileiros e padrões ISO dependendo do ano de extração e da ferramenta de exportação do Ministério da Saúde.
+- **Exemplos de transformação:**
+  - `"23/03/2026"` $\rightarrow$ `2026-03-23` (válida)
+  - `"2021-05-10T00:00:00.000Z"` $\rightarrow$ `2021-05-10` (válida)
+  - `"2020-11-15"` $\rightarrow$ `2020-11-15` (válida)
+  - `"31/02/2022"` ou `""` $\rightarrow$ `null` (inválida ou ausente)
 
-Os valores textuais são padronizados mediante remoção de espaços excedentes e conversão para letras maiúsculas antes do mapeamento.
+### 4.3. Variáveis categóricas
 
-Códigos numéricos representados por decimais equivalentes a números inteiros são normalizados.
+Os valores textuais são padronizados mediante remoção de espaços excedentes (`strip`) e conversão para letras maiúsculas (`upper`) antes do mapeamento. Códigos numéricos lidos como ponto flutuante (devido à presença de `NaN` na coluna bruta em pandas) são normalizados para inteiros antes da consulta ao dicionário.
 
-Exemplo: `1.0` é convertido para `1`.
+- **Justificativa:** Evita falhas de correspondência causadas por inferência de tipo `float64` em colunas parcialmente nulas ou sujeira de digitação nos CSVs originais.
+- **Exemplos de transformação:**
+  - `1.0` em `HOSPITAL` $\rightarrow$ `"1"` $\rightarrow$ `"Sim"`
+  - `" f "` em `CS_SEXO` $\rightarrow$ `"F"` $\rightarrow$ `"Feminino"`
+  - `"9"` em `EVOLUCAO` $\rightarrow$ `"Ignorado"`
+  - `"7"` em `CLASSI_FIN` $\rightarrow$ `null` (código inexistente no dicionário oficial — **Inválido**)
+  - `NaN` em `UTI` $\rightarrow$ `null` (**Ausente**)
 
-Valores ausentes e códigos inválidos são representados como nulos. A categoria Ignorado permanece distinta dos valores ausentes.
+### 4.4. Mapeamentos oficiais (Dicionário SIVEP-Gripe)
 
-### 4.3. Mapeamentos
+#### Sexo (`CS_SEXO` $\rightarrow$ `sexo`)
 
-#### Sexo
+| Código | Categoria | Classificação |
+|---|---|---|
+| `M` | Masculino | Válido |
+| `F` | Feminino | Válido |
+| `I` | Ignorado | Ignorado |
 
-| Código | Categoria |
-|---|---|
-| M | Masculino |
-| F | Feminino |
-| I | Ignorado |
+#### Unidade de idade (`TP_IDADE` $\rightarrow$ `unidade_idade`)
 
-#### Unidade de idade
+| Código | Categoria | Classificação |
+|---|---|---|
+| `1` | Dias | Válido |
+| `2` | Meses | Válido |
+| `3` | Anos | Válido |
 
-| Código | Categoria |
-|---|---|
-| 1 | Dias |
-| 2 | Meses |
-| 3 | Anos |
+#### Classificação final (`CLASSI_FIN` $\rightarrow$ `classificacao_final`)
 
-#### Classificação final
+| Código | Categoria | Classificação |
+|---|---|---|
+| `1` | Influenza | Válido |
+| `2` | Outros vírus respiratórios | Válido |
+| `3` | Outros agentes etiológicos | Válido |
+| `4` | SRAG não especificada | Válido |
+| `5` | COVID-19 | Válido |
 
-| Código | Categoria |
-|---|---|
-| 1 | Influenza |
-| 2 | Outros vírus respiratórios |
-| 3 | Outros agentes etiológicos |
-| 4 | SRAG não especificada |
-| 5 | COVID-19 |
+#### Hospitalização e internação em UTI (`HOSPITAL` / `UTI`)
 
-#### Hospitalização e internação em UTI
+| Código | Categoria | Classificação |
+|---|---|---|
+| `1` | Sim | Válido |
+| `2` | Não | Válido |
+| `9` | Ignorado | Ignorado |
 
-| Código | Categoria |
-|---|---|
-| 1 | Sim |
-| 2 | Não |
-| 9 | Ignorado |
+#### Evolução clínica (`EVOLUCAO` $\rightarrow$ `evolucao`)
 
-#### Evolução clínica
+| Código | Categoria | Classificação |
+|---|---|---|
+| `1` | Cura | Válido |
+| `2` | Óbito | Válido |
+| `3` | Óbito por outras causas | Válido |
+| `9` | Ignorado | Ignorado |
 
-| Código | Categoria |
-|---|---|
-| 1 | Cura |
-| 2 | Óbito |
-| 3 | Óbito por outras causas |
-| 9 | Ignorado |
+### 4.5. Normalização das idades
 
-### 4.4. Normalização das idades
+As idades são convertidas para uma unidade comum em anos (`idade_anos`) a partir do cruzamento entre `NU_IDADE_N` e `TP_IDADE`:
 
-As idades são convertidas para uma unidade comum em anos.
+- **Dias (`1`):** valor original dividido por `365,25` (considerando anos bissextos).
+- **Meses (`2`):** valor original dividido por `12`.
+- **Anos (`3`):** valor original.
 
-- Dias: valor original dividido por 365,25.
-- Meses: valor original dividido por 12.
-- Anos: valor original.
+**Regras de limite e preservação:**
+- O intervalo numérico admitido pelo pipeline é de `0` a `150`.
+- Foi estabelecido um limite analítico de `120` anos. Idades superiores a esse limite (`121` a `150`), mas dentro do intervalo numérico permitido, são preservadas na coluna `idade`, enquanto `idade_anos` recebe `null`.
+- Idades negativas (`< 0`), superiores a `150` e valores não conversíveis são invalidados (`idade = null` e `idade_anos = null`).
+- Os limites estabelecidos são decisões operacionais do projeto para conter erros de digitação (como anos de nascimento digitados no campo idade) e não representam necessariamente limites oficiais de validade epidemiológica.
 
-O intervalo numérico admitido pelo pipeline é de 0 a 150.
+### 4.6. Qualidade das idades (`qualidade_idade`)
 
-Foi estabelecido um limite analítico de 120 anos. Idades superiores a esse limite, mas dentro do intervalo numérico permitido, são preservadas na coluna idade, enquanto idade_anos recebe um valor nulo.
+A classificação de qualidade registra um motivo principal por registro:
 
-Idades negativas e valores não conversíveis são invalidados.
+| Categoria | Descrição | Exemplo prático (`NU_IDADE_N`, `TP_IDADE`) | Resultado (`idade`, `idade_anos`) |
+|---|---|---|---|
+| `valida` | Idade dentro dos critérios estabelecidos | `(15, "1")` ou `(42, "3")` | `(15, 0.041)` ou `(42, 42.0)` |
+| `ausente` | Idade não informada na origem | `(NaN, "3")` | `(null, null)` |
+| `invalida` | Valor numérico negativo, `> 150` ou não numérico | `(-5, "3")` ou `(2020, "3")` | `(null, null)` |
+| `acima_limite_analitico` | Idade entre `121` e `150` anos | `(130, "3")` | `(130, null)` |
+| `unidade_nao_padronizada` | Idade interpretável, mas fora da convenção de escala (`> 30` dias, `> 11` meses, `0` meses ou `0` anos) | `(45, "1")` ou `(18, "2")` | `(45, 0.123)` ou `(18, 1.5)` |
+| `unidade_ausente` | Unidade não informada (`TP_IDADE` vazio) com idade preenchida | `(30, NaN)` | `(30, null)` |
+| `unidade_invalida` | Unidade desconhecida (fora de `1`, `2`, `3`) | `(10, "9")` | `(10, null)` |
 
-Os limites estabelecidos são decisões operacionais do projeto e não representam necessariamente limites oficiais de validade epidemiológica.
+- **Justificativa para `unidade_nao_padronizada`:** Na ficha do SIVEP-Gripe, recém-nascidos com mais de 30 dias devem ser registrados em meses, e crianças com 12 meses ou mais devem ser registradas em anos. Manter o cálculo em `idade_anos` preserva o dado para análises etárias sem ocultar a inconsistência de preenchimento.
 
-### 4.5. Qualidade das idades
+### 4.7. Variações e inconsistências observadas por ano (2019–2026)
 
-| Categoria | Descrição |
-|---|---|
-| valida | Idade dentro dos critérios estabelecidos |
-| ausente | Idade não informada |
-| invalida | Valor numérico inválido |
-| acima_limite_analitico | Idade superior ao limite analítico |
-| unidade_nao_padronizada | Idade interpretável, mas com representação não padronizada |
-| unidade_ausente | Unidade não informada |
-| unidade_invalida | Unidade desconhecida |
+Durante o mapeamento dos lotes anuais da Bronze contra o dicionário oficial, destacam-se os seguintes comportamentos históricos:
 
-São sinalizadas como não padronizadas as idades superiores a 30 dias, superiores a 11 meses, iguais a zero meses ou iguais a zero anos.
+- **2019:** Base pré-pandêmica com volume reduzido (`48.941` registros) e ausência do código `5` (COVID-19) em `CLASSI_FIN`, introduzido apenas na revisão da ficha em 2020.
+- **2020–2021:** Pico expressivo de notificações (`1,20M` e `1,74M` registros), concentrando a maior parte dos casos de `unidade_nao_padronizada` (recém-nascidos e lactentes registrados em dias/meses acima do limite padrão) e variações de formatação de data (`DD/MM/AAAA` vs. timestamps ISO).
+- **2022–2025:** Estabilização do esquema e consolidação do preenchimento das cinco categorias de `CLASSI_FIN`.
+- **2026:** Lote parcial referente ao ano epidemiológico em curso (`248.899` registros até a data de extração), sujeito a revisões retrospectivas de `CLASSI_FIN` e `EVOLUCAO` nas atualizações semanais do OpenDataSUS.
 
-A classificação de qualidade registra um motivo principal por registro.
+### 4.8. Preservação dos registros
 
-### 4.6. Preservação dos registros
-
-Nenhum registro é descartado durante o processamento da Silver.
-
-Campos inválidos são tratados individualmente, permitindo que os demais atributos continuem disponíveis para análise.
-
-Os arquivos originais permanecem preservados na camada Bronze.
+Nenhum registro é descartado durante o processamento da Silver. Campos inválidos são tratados individualmente, permitindo que os demais atributos válidos do mesmo paciente continuem disponíveis para análise. Os arquivos CSV originais permanecem intactos na camada Bronze.
 
 ## 5. Processamento incremental
 
-O processamento utiliza blocos de até 100.000 registros.
-
-Cada bloco passa pelas etapas de leitura, transformação, conversão para PyArrow, gravação em Parquet e acumulação das métricas de qualidade.
-
-Os arquivos são inicialmente gravados em diretórios temporários e publicados após a validação.
+O processamento utiliza blocos (*chunks*) de até `100.000` registros. Cada bloco passa pelas etapas de leitura, transformação, conversão para PyArrow, gravação em Parquet e acumulação das métricas de qualidade. Os arquivos são inicialmente gravados em diretórios temporários e publicados após a validação integral do ano.
 
 ## 6. Armazenamento
 
-Os arquivos são armazenados em `data/silver/`, seguindo o padrão:
+Os arquivos são armazenados em `data/silver/`, seguindo o padrão `srag_ANO.parquet`:
 
-`srag_ANO.parquet`
-
-Características:
-
-- Formato: Apache Parquet.
-- Compressão: Snappy.
-- Organização: arquivos anuais.
-- Esquema: 14 colunas padronizadas.
-- Total de row groups: 51 na versão processada.
+- **Formato:** Apache Parquet
+- **Compressão:** Snappy
+- **Organização:** arquivos anuais (`2019` a `2026`)
+- **Esquema:** 14 colunas padronizadas
+- **Total de row groups:** 51 na versão processada
 
 ## 7. Metadados
 
 | Arquivo | Finalidade |
 |---|---|
-| perfil_silver.json | Diagnóstico anterior às transformações |
-| silver_ANO.json | Métricas e rastreabilidade anuais |
-| silver_consolidado.json | Consolidação das métricas e validações |
+| `perfil_silver.json` | Diagnóstico anterior às transformações |
+| `silver_ANO.json` | Métricas e rastreabilidade anuais |
+| `silver_consolidado.json` | Consolidação das métricas e validações |
 
 Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivos, duração do processamento e indicadores de qualidade.
 
@@ -189,30 +202,29 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 | 2024 | 267.986 | 1,65 |
 | 2025 | 336.435 | 2,07 |
 | 2026 | 248.899 | 1,55 |
-| Total | 4.694.883 | 29,00 |
+| **Total** | **4.694.883** | **29,00** |
 
 ### Qualidade consolidada das idades
 
 | Categoria | Registros |
 |---|---:|
-| valida | 4.685.873 |
-| unidade_nao_padronizada | 8.971 |
-| acima_limite_analitico | 18 |
-| invalida | 21 |
+| `valida` | 4.685.873 |
+| `unidade_nao_padronizada` | 8.971 |
+| `acima_limite_analitico` | 18 |
+| `invalida` | 21 |
 
 ## 9. Limitações e pendências
 
 - Os valores ausentes não são imputados.
-- A validade estrutural não garante a veracidade epidemiológica das informações.
-- A categoria Ignorado deve ser considerada separadamente na elaboração dos indicadores.
-- Os registros não foram submetidos a uma deduplicação de casos.
-- Os arquivos de 2026 representam um ano ainda incompleto.
-- A atualização de arquivos Bronze exige reprocessamento deliberado.
-- Os dados não são distribuídos pelo GitHub, sendo necessário produzi-los localmente.
+- A validade estrutural não garante a veracidade epidemiológica das informações na origem.
+- A categoria `Ignorado` deve ser considerada separadamente na elaboração dos indicadores na camada Gold.
+- Os registros não foram submetidos à deduplicação de casos (cada linha representa uma ficha notificada).
+- Os arquivos de 2026 representam um ano epidemiológico ainda incompleto.
+- A atualização de arquivos Bronze exige reprocessamento deliberado da Silver.
+- Os dados `.parquet` não são distribuídos pelo GitHub, sendo necessário produzi-los localmente via notebook.
 - A presença de metadados versionados sem os respectivos Parquets locais exige tratamento antes da regeneração dos arquivos.
-- O teste completo de reexecução do notebook permanece pendente.
-- A ratificação das regras e os testes independentes da equipe permanecem pendentes.
+- O teste completo de reexecução do notebook (`notebooks/02_silver.ipynb`) permanece pendente para ratificação final.
 
 ## 10. Integração com a camada Gold
 
-A camada Gold utilizará exclusivamente os dados tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
+A camada Gold utilizará exclusivamente os arquivos `.parquet` tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
