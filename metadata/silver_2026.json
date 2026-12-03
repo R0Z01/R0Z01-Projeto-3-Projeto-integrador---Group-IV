@@ -1,0 +1,94 @@
+{
+    "schema_versao": 1,
+    "contrato_versao": "1.1",
+    "ano": 2026,
+    "arquivo_bronze": "INFLUD26-16-11-2026.csv",
+    "sha256_bronze": "b51a10cd50151844551e628d4389c7b148fa5f4d55fa211072c6554a24b673fb",
+    "arquivo_silver": "srag_2026.parquet",
+    "sha256_silver": "4e940295e95186eba7b1bf63092fdd3fdd495c5e056b5a0c539bc8454a18323f",
+    "tamanho_bytes": 1627743,
+    "compressao": "snappy",
+    "total_colunas": 14,
+    "total_blocos": 3,
+    "row_groups": 3,
+    "inicio_utc": "2026-11-30T04:01:11.093728+00:00",
+    "fim_utc": "2026-11-30T04:01:12.868620+00:00",
+    "duracao_segundos": 1.77,
+    "metricas_gerais": {
+        "registros_entrada": 248899,
+        "registros_saida": 248899,
+        "registros_descartados": 0,
+        "idades_analiticas_validas": 248898,
+        "idades_analiticas_nulas": 1,
+        "datas_comparaveis": 248899,
+        "inconsistencias_cronologicas": 0
+    },
+    "metricas_colunas": {
+        "data_notificacao": {
+            "registros": 248899,
+            "validos": 248899,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "data_primeiros_sintomas": {
+            "registros": 248899,
+            "validos": 248899,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "uf_notificacao": {
+            "registros": 248899,
+            "validos": 248874,
+            "ausentes": 25,
+            "invalidos": 0
+        },
+        "sexo": {
+            "registros": 248899,
+            "validos": 248899,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "idade": {
+            "registros": 248899,
+            "validos": 248899,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "unidade_idade": {
+            "registros": 248899,
+            "validos": 248899,
+            "ausentes": 0,
+            "invalidos": 0
+        },
+        "classificacao_final": {
+            "registros": 248899,
+            "validos": 231147,
+            "ausentes": 17752,
+            "invalidos": 0
+        },
+        "hospitalizacao": {
+            "registros": 248899,
+            "validos": 243444,
+            "ausentes": 5455,
+            "invalidos": 0
+        },
+        "internacao_uti": {
+            "registros": 248899,
+            "validos": 223907,
+            "ausentes": 24992,
+            "invalidos": 0
+        },
+        "evolucao": {
+            "registros": 248899,
+            "validos": 220372,
+            "ausentes": 28527,
+            "invalidos": 0
+        }
+    },
+    "qualidade_idade": {
+        "valida": 247492,
+        "unidade_nao_padronizada": 1406,
+        "acima_limite_analitico": 1
+    },
+    "status": "validado_tecnicamente"
+}

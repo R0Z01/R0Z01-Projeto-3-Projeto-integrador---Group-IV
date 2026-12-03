@@ -217,14 +217,33 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 
 - Os valores ausentes não são imputados.
 - A validade estrutural não garante a veracidade epidemiológica das informações na origem.
-- A categoria `Ignorado` deve ser considerada separadamente na elaboração dos indicadores na camada Gold.
-- Os registros não foram submetidos à deduplicação de casos (cada linha representa uma ficha notificada).
+- A categoria `Ignorado` deve ser considerada separadamente na elaboração dos indicadores da camada Gold.
+- Os registros não foram submetidos à deduplicação de casos; cada linha representa uma ficha notificada.
 - Os arquivos de 2026 representam um ano epidemiológico ainda incompleto.
 - A atualização de arquivos Bronze exige reprocessamento deliberado da Silver.
-- Os dados `.parquet` não são distribuídos pelo GitHub, sendo necessário produzi-los localmente via notebook.
-- A presença de metadados versionados sem os respectivos Parquets locais exige tratamento antes da regeneração dos arquivos.
+- Os arquivos Parquet são produzidos localmente e não são distribuídos pelo GitHub.
+- Metadados versionados sem os respectivos arquivos Parquet locais exigem tratamento antes da regeneração.
+- A regeneração da Silver foi validada para 2019 em ambiente Linux.
+- A compatibilidade com Windows permanece pendente de validação.
+- A ratificação do contrato de dados e os testes independentes da equipe permanecem pendentes.
 - O teste completo de reexecução do notebook (`notebooks/02_silver.ipynb`) permanece pendente para ratificação final.
 
 ## 10. Integração com a camada Gold
 
-A camada Gold utilizará exclusivamente os arquivos `.parquet` tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
+A camada Gold utilizará exclusivamente os arquivos Parquet tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
+
+## 11. Reexecução e validação
+
+### 11.1. Reexecução e regeneração
+
+O pipeline verifica a existência dos arquivos Parquet e seus respectivos metadados antes do processamento.
+
+Arquivos existentes e íntegros são reutilizados, evitando processamento redundante. Quando existem metadados, mas o Parquet correspondente está ausente, os dados são regenerados a partir da Bronze.
+
+Arquivos Parquet sem metadados ou com falhas de integridade exigem verificação manual.
+
+### 11.2. Validação da quantidade de registros
+
+A quantidade esperada de registros é obtida dinamicamente dos relatórios `metadata/qualidade_ANO.json`, eliminando a dependência de contagens fixas no código.
+
+As contagens anuais e consolidadas são comparadas com os resultados do perfilamento da Silver.

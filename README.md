@@ -1,41 +1,81 @@
 # Projeto Integrador — Group IV
 
-Repositório destinado ao código, notebooks, metadados e documentação técnica do pipeline de dados de Síndrome Respiratória Aguda Grave (SRAG).
+Projeto de análise dos dados públicos de Síndrome Respiratória Aguda Grave (SRAG) do Ministério da Saúde, utilizando uma arquitetura Medallion e um dashboard interativo.
 
 ## Organização do trabalho
 
 - As sprints são definidas e acompanhadas em um quadro Kanban no Trello.
-- A documentação técnica e os contratos de dados das camadas ficam versionados na pasta `docs/` e neste `README.md`.
+- O código, a documentação e os contratos de dados são versionados neste repositório.
 
-## Ferramentas utilizadas
+## Tecnologias
 
-- Python 3.10+
-- Jupyter Notebooks (`.ipynb`)
-- Pandas & PyArrow
-- Streamlit & Altair
-- Git & GitHub
+- Python 3.14
+- Pandas
+- PyArrow
+- Jupyter Notebook
+- Streamlit e Altair
 
----
+## Arquitetura
 
-## Pipeline SRAG Medallion
+O pipeline é dividido em três camadas:
 
-Pipeline de dados baseado na arquitetura Medallion (**Bronze**, **Silver** e **Gold**) utilizando os registros públicos de Síndrome Respiratória Aguda Grave (SRAG) do Ministério da Saúde (período de 2019 a 2026).
+- **Bronze:** coleta e armazenamento dos dados originais.
+- **Silver:** limpeza, padronização e validação dos registros.
+- **Gold:** agregação dos dados e construção dos indicadores.
 
-### Camada Bronze — Coleta e Ingestão de Dados Brutos
+## Origem dos dados
 
-A etapa Bronze consulta e transfere os CSVs oficiais de SRAG diretamente do armazenamento do Ministério da Saúde para a pasta local `data/bronze/`, preservando os ficheiros originais sem qualquer alteração de conteúdo ou esquema, além de gerar metadados de integridade e diagnóstico em `metadata/`.
+A camada Bronze obtém os arquivos CSV públicos de SRAG do Ministério da Saúde e os preserva localmente em `data/bronze/`, gerando metadados de integridade e diagnóstico em `metadata/`.
 
-#### 1. Origem dos Dados
-- **Fonte:** Portal de Dados Abertos do SUS (OpenDataSUS) — Ministério da Saúde (`https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026`).
-- **Método de coleta:** O notebook `notebooks/01_bronze.ipynb` utiliza URLs diretas verificadas manualmente (`FONTES_REFERENCIA` hospedadas em `s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/`) via Python + `requests`.
-- **Sem API CKAN:** O pipeline **não** consulta endpoints de catálogo CKAN automaticamente; caso o portal publique novas versões anuais, a URL correspondente deve ser atualizada manualmente no dicionário `FONTES_REFERENCIA`.
+- **Fonte:** [Portal de Dados Abertos do SUS (OpenDataSUS)](https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026), para o período de 2019 a 2026.
+- **Coleta:** `notebooks/01_bronze.ipynb` utiliza URLs diretas verificadas manualmente, hospedadas no armazenamento S3 do Ministério da Saúde.
+- **Atualizações:** o pipeline não consulta automaticamente a API CKAN; novas URLs anuais precisam ser atualizadas manualmente em `FONTES_REFERENCIA`.
 
-#### 2. Configuração do Ambiente e Execução (Linux e Windows)
+## Instalação
 
-Com o Python 3.10+ instalado, clone o repositório e crie o ambiente virtual na raiz do projeto:
+Clone o repositório:
 
-**Linux / macOS:**
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/R0Z01/R0Z01-Projeto-3-Projeto-integrador---Group-IV.git
+cd R0Z01-Projeto-3-Projeto-integrador---Group-IV
+```
+
+Crie o ambiente virtual utilizando Python 3.14:
+
+```bash
+python -m venv .venv
+```
+
+Ative o ambiente de acordo com seu sistema:
+
+| Sistema | Comando |
+|---|---|
+| Linux (Bash) | `source .venv/bin/activate` |
+| Linux (Fish) | `source .venv/bin/activate.fish` |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+
+Instale as dependências:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+O ambiente utilizado durante o desenvolvimento possui Python 3.14.10.
+
+## Execução
+
+Selecione o ambiente virtual como kernel do Jupyter e execute os notebooks na seguinte ordem:
+
+1. `notebooks/01_bronze.ipynb`
+2. `notebooks/02_silver.ipynb`
+3. `notebooks/03_gold.ipynb`
+
+Os dados são produzidos localmente e não são distribuídos pelo GitHub. O download inicial da Bronze requer autorização explícita no notebook.
+
+A camada Gold e o dashboard encontram-se em desenvolvimento.
+
+## Documentação
+
+- [Documentação técnica da Silver](docs/silver.md)
+- [Pendências e melhorias](TODO.md)
+- [Fonte dos dados — Ministério da Saúde](https://opendatasus.saude.gov.br/)

@@ -1,0 +1,4271 @@
+{
+    "schema_versao": 1,
+    "etapa": "perfilamento_silver",
+    "gerado_em_utc": "2026-11-30T03:33:44.500863+00:00",
+    "anos_analisados": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+    ],
+    "total_registros": 4694883,
+    "arquivos_origem": {
+        "2019": "INFLUD19-23-03-2026.csv",
+        "2020": "INFLUD20-23-03-2026.csv",
+        "2021": "INFLUD21-23-03-2026.csv",
+        "2022": "INFLUD22-23-03-2026.csv",
+        "2023": "INFLUD23-23-03-2026.csv",
+        "2024": "INFLUD24-23-03-2026.csv",
+        "2025": "INFLUD25-16-11-2026.csv",
+        "2026": "INFLUD26-16-11-2026.csv"
+    },
+    "colunas_analisadas": [
+        "DT_NOTIFIC",
+        "DT_SIN_PRI",
+        "SG_UF_NOT",
+        "CS_SEXO",
+        "NU_IDADE_N",
+        "TP_IDADE",
+        "CLASSI_FIN",
+        "HOSPITAL",
+        "UTI",
+        "EVOLUCAO"
+    ],
+    "perfil_categorico": [
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 12390,
+            "percentual": 25.3162
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 6876,
+            "percentual": 14.0496
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 4001,
+            "percentual": 8.1751
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 3585,
+            "percentual": 7.3251
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 2628,
+            "percentual": 5.3697
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 2409,
+            "percentual": 4.9223
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 2238,
+            "percentual": 4.5729
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 2155,
+            "percentual": 4.4033
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 1946,
+            "percentual": 3.9762
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 1834,
+            "percentual": 3.7474
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 1738,
+            "percentual": 3.5512
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 1084,
+            "percentual": 2.2149
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 1080,
+            "percentual": 2.2067
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 999,
+            "percentual": 2.0412
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 849,
+            "percentual": 1.7347
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 475,
+            "percentual": 0.9706
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 374,
+            "percentual": 0.7642
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 356,
+            "percentual": 0.7274
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 341,
+            "percentual": 0.6968
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 308,
+            "percentual": 0.6293
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 255,
+            "percentual": 0.521
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 243,
+            "percentual": 0.4965
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 242,
+            "percentual": 0.4945
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 241,
+            "percentual": 0.4924
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 170,
+            "percentual": 0.3474
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 55,
+            "percentual": 0.1124
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 27,
+            "percentual": 0.0552
+        },
+        {
+            "ano": 2019,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 42,
+            "percentual": 0.0858
+        },
+        {
+            "ano": 2019,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 25133,
+            "percentual": 51.3537
+        },
+        {
+            "ano": 2019,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 23796,
+            "percentual": 48.6218
+        },
+        {
+            "ano": 2019,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 12,
+            "percentual": 0.0245
+        },
+        {
+            "ano": 2019,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2019,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 34274,
+            "percentual": 70.0313
+        },
+        {
+            "ano": 2019,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 12875,
+            "percentual": 26.3072
+        },
+        {
+            "ano": 2019,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 1792,
+            "percentual": 3.6616
+        },
+        {
+            "ano": 2019,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2019,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4.0'",
+            "quantidade": 31365,
+            "percentual": 64.0874
+        },
+        {
+            "ano": 2019,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2.0'",
+            "quantidade": 9325,
+            "percentual": 19.0536
+        },
+        {
+            "ano": 2019,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1.0'",
+            "quantidade": 7034,
+            "percentual": 14.3724
+        },
+        {
+            "ano": 2019,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3.0'",
+            "quantidade": 191,
+            "percentual": 0.3903
+        },
+        {
+            "ano": 2019,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 1026,
+            "percentual": 2.0964
+        },
+        {
+            "ano": 2019,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 48143,
+            "percentual": 98.3695
+        },
+        {
+            "ano": 2019,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 488,
+            "percentual": 0.9971
+        },
+        {
+            "ano": 2019,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 35,
+            "percentual": 0.0715
+        },
+        {
+            "ano": 2019,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 275,
+            "percentual": 0.5619
+        },
+        {
+            "ano": 2019,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 29669,
+            "percentual": 60.622
+        },
+        {
+            "ano": 2019,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 17369,
+            "percentual": 35.4897
+        },
+        {
+            "ano": 2019,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 338,
+            "percentual": 0.6906
+        },
+        {
+            "ano": 2019,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 1565,
+            "percentual": 3.1977
+        },
+        {
+            "ano": 2019,
+            "coluna": "EVOLUCAO",
+            "valor": "'1.0'",
+            "quantidade": 39255,
+            "percentual": 80.2088
+        },
+        {
+            "ano": 2019,
+            "coluna": "EVOLUCAO",
+            "valor": "'2.0'",
+            "quantidade": 5423,
+            "percentual": 11.0807
+        },
+        {
+            "ano": 2019,
+            "coluna": "EVOLUCAO",
+            "valor": "'9.0'",
+            "quantidade": 1387,
+            "percentual": 2.834
+        },
+        {
+            "ano": 2019,
+            "coluna": "EVOLUCAO",
+            "valor": "'3.0'",
+            "quantidade": 7,
+            "percentual": 0.0143
+        },
+        {
+            "ano": 2019,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 2869,
+            "percentual": 5.8622
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 359824,
+            "percentual": 29.8134
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 123662,
+            "percentual": 10.2461
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 113577,
+            "percentual": 9.4105
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 72797,
+            "percentual": 6.0316
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 62198,
+            "percentual": 5.1534
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 56216,
+            "percentual": 4.6578
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 49224,
+            "percentual": 4.0785
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 42507,
+            "percentual": 3.5219
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 34815,
+            "percentual": 2.8846
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 35408,
+            "percentual": 2.9337
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 31886,
+            "percentual": 2.6419
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 27611,
+            "percentual": 2.2877
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 27086,
+            "percentual": 2.2442
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 25100,
+            "percentual": 2.0797
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 19093,
+            "percentual": 1.582
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 18466,
+            "percentual": 1.53
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 15312,
+            "percentual": 1.2687
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 15537,
+            "percentual": 1.2873
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 13046,
+            "percentual": 1.0809
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 12477,
+            "percentual": 1.0338
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 11359,
+            "percentual": 0.9412
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 10616,
+            "percentual": 0.8796
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 7768,
+            "percentual": 0.6436
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 7570,
+            "percentual": 0.6272
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 3272,
+            "percentual": 0.2711
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 2763,
+            "percentual": 0.2289
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 1941,
+            "percentual": 0.1608
+        },
+        {
+            "ano": 2020,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 5789,
+            "percentual": 0.4797
+        },
+        {
+            "ano": 2020,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 652668,
+            "percentual": 54.0772
+        },
+        {
+            "ano": 2020,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 553942,
+            "percentual": 45.8972
+        },
+        {
+            "ano": 2020,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 310,
+            "percentual": 0.0257
+        },
+        {
+            "ano": 2020,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2020,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 1183046,
+            "percentual": 98.0219
+        },
+        {
+            "ano": 2020,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 19648,
+            "percentual": 1.6279
+        },
+        {
+            "ano": 2020,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 4226,
+            "percentual": 0.3501
+        },
+        {
+            "ano": 2020,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5.0'",
+            "quantidade": 722119,
+            "percentual": 59.8316
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4.0'",
+            "quantidade": 440937,
+            "percentual": 36.5341
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2.0'",
+            "quantidade": 5042,
+            "percentual": 0.4178
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3.0'",
+            "quantidade": 3292,
+            "percentual": 0.2728
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1.0'",
+            "quantidade": 2668,
+            "percentual": 0.2211
+        },
+        {
+            "ano": 2020,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 32862,
+            "percentual": 2.7228
+        },
+        {
+            "ano": 2020,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 1134953,
+            "percentual": 94.0371
+        },
+        {
+            "ano": 2020,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 38671,
+            "percentual": 3.2041
+        },
+        {
+            "ano": 2020,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 4227,
+            "percentual": 0.3502
+        },
+        {
+            "ano": 2020,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 29069,
+            "percentual": 2.4085
+        },
+        {
+            "ano": 2020,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 661969,
+            "percentual": 54.8478
+        },
+        {
+            "ano": 2020,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 350751,
+            "percentual": 29.0617
+        },
+        {
+            "ano": 2020,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 26916,
+            "percentual": 2.2301
+        },
+        {
+            "ano": 2020,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 167284,
+            "percentual": 13.8604
+        },
+        {
+            "ano": 2020,
+            "coluna": "EVOLUCAO",
+            "valor": "'1.0'",
+            "quantidade": 773231,
+            "percentual": 64.0665
+        },
+        {
+            "ano": 2020,
+            "coluna": "EVOLUCAO",
+            "valor": "'2.0'",
+            "quantidade": 315445,
+            "percentual": 26.1364
+        },
+        {
+            "ano": 2020,
+            "coluna": "EVOLUCAO",
+            "valor": "'9.0'",
+            "quantidade": 24272,
+            "percentual": 2.0111
+        },
+        {
+            "ano": 2020,
+            "coluna": "EVOLUCAO",
+            "valor": "'3.0'",
+            "quantidade": 17450,
+            "percentual": 1.4458
+        },
+        {
+            "ano": 2020,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 76522,
+            "percentual": 6.3403
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 495998,
+            "percentual": 28.413
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 208464,
+            "percentual": 11.9418
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 144581,
+            "percentual": 8.2823
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 137167,
+            "percentual": 7.8575
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 101143,
+            "percentual": 5.7939
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 72382,
+            "percentual": 4.1464
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 68509,
+            "percentual": 3.9245
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 61739,
+            "percentual": 3.5367
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 64022,
+            "percentual": 3.6675
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 61919,
+            "percentual": 3.547
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 39325,
+            "percentual": 2.2527
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 34306,
+            "percentual": 1.9652
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 30892,
+            "percentual": 1.7696
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 26921,
+            "percentual": 1.5422
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 28074,
+            "percentual": 1.6082
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 25180,
+            "percentual": 1.4424
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 20477,
+            "percentual": 1.173
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 18184,
+            "percentual": 1.0417
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 19119,
+            "percentual": 1.0952
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 15916,
+            "percentual": 0.9117
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 16132,
+            "percentual": 0.9241
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 13672,
+            "percentual": 0.7832
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 12443,
+            "percentual": 0.7128
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 13011,
+            "percentual": 0.7453
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 4510,
+            "percentual": 0.2584
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 3884,
+            "percentual": 0.2225
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 3586,
+            "percentual": 0.2054
+        },
+        {
+            "ano": 2021,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 4116,
+            "percentual": 0.2358
+        },
+        {
+            "ano": 2021,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 950546,
+            "percentual": 54.4516
+        },
+        {
+            "ano": 2021,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 794844,
+            "percentual": 45.5323
+        },
+        {
+            "ano": 2021,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 282,
+            "percentual": 0.0162
+        },
+        {
+            "ano": 2021,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2021,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 1693313,
+            "percentual": 97.0006
+        },
+        {
+            "ano": 2021,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 45930,
+            "percentual": 2.6311
+        },
+        {
+            "ano": 2021,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 6429,
+            "percentual": 0.3683
+        },
+        {
+            "ano": 2021,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 1224863,
+            "percentual": 70.1657
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 408727,
+            "percentual": 23.4137
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 21176,
+            "percentual": 1.2131
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 14189,
+            "percentual": 0.8128
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 5576,
+            "percentual": 0.3194
+        },
+        {
+            "ano": 2021,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 71141,
+            "percentual": 4.0753
+        },
+        {
+            "ano": 2021,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 1664344,
+            "percentual": 95.3412
+        },
+        {
+            "ano": 2021,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 31396,
+            "percentual": 1.7985
+        },
+        {
+            "ano": 2021,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 3074,
+            "percentual": 0.1761
+        },
+        {
+            "ano": 2021,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 46858,
+            "percentual": 2.6842
+        },
+        {
+            "ano": 2021,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 963762,
+            "percentual": 55.2087
+        },
+        {
+            "ano": 2021,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 511061,
+            "percentual": 29.2759
+        },
+        {
+            "ano": 2021,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 34782,
+            "percentual": 1.9925
+        },
+        {
+            "ano": 2021,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 236067,
+            "percentual": 13.523
+        },
+        {
+            "ano": 2021,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 1093167,
+            "percentual": 62.6216
+        },
+        {
+            "ano": 2021,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 443524,
+            "percentual": 25.4071
+        },
+        {
+            "ano": 2021,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 42788,
+            "percentual": 2.4511
+        },
+        {
+            "ano": 2021,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 23543,
+            "percentual": 1.3486
+        },
+        {
+            "ano": 2021,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 142650,
+            "percentual": 8.1716
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 161567,
+            "percentual": 28.8216
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 69090,
+            "percentual": 12.3248
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 55531,
+            "percentual": 9.906
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 38644,
+            "percentual": 6.8936
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 30914,
+            "percentual": 5.5147
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 30043,
+            "percentual": 5.3593
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 24465,
+            "percentual": 4.3643
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 21320,
+            "percentual": 3.8032
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 21149,
+            "percentual": 3.7727
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 15335,
+            "percentual": 2.7356
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 13714,
+            "percentual": 2.4464
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 12252,
+            "percentual": 2.1856
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 7361,
+            "percentual": 1.3131
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 6977,
+            "percentual": 1.2446
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 6057,
+            "percentual": 1.0805
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 6265,
+            "percentual": 1.1176
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 5239,
+            "percentual": 0.9346
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 4730,
+            "percentual": 0.8438
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 4748,
+            "percentual": 0.847
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 4736,
+            "percentual": 0.8448
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 4579,
+            "percentual": 0.8168
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 4699,
+            "percentual": 0.8382
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 3711,
+            "percentual": 0.662
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 2889,
+            "percentual": 0.5154
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 2511,
+            "percentual": 0.4479
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 1019,
+            "percentual": 0.1818
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 548,
+            "percentual": 0.0978
+        },
+        {
+            "ano": 2022,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 484,
+            "percentual": 0.0863
+        },
+        {
+            "ano": 2022,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 283505,
+            "percentual": 50.5738
+        },
+        {
+            "ano": 2022,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 276999,
+            "percentual": 49.4132
+        },
+        {
+            "ano": 2022,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 73,
+            "percentual": 0.013
+        },
+        {
+            "ano": 2022,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2022,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 500009,
+            "percentual": 89.1954
+        },
+        {
+            "ano": 2022,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 56224,
+            "percentual": 10.0297
+        },
+        {
+            "ano": 2022,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 4344,
+            "percentual": 0.7749
+        },
+        {
+            "ano": 2022,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 242528,
+            "percentual": 43.264
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 240456,
+            "percentual": 42.8944
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 32881,
+            "percentual": 5.8656
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 12576,
+            "percentual": 2.2434
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 4259,
+            "percentual": 0.7598
+        },
+        {
+            "ano": 2022,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 27877,
+            "percentual": 4.9729
+        },
+        {
+            "ano": 2022,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 530300,
+            "percentual": 94.599
+        },
+        {
+            "ano": 2022,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 11646,
+            "percentual": 2.0775
+        },
+        {
+            "ano": 2022,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 957,
+            "percentual": 0.1707
+        },
+        {
+            "ano": 2022,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 17674,
+            "percentual": 3.1528
+        },
+        {
+            "ano": 2022,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 322425,
+            "percentual": 57.5166
+        },
+        {
+            "ano": 2022,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 146642,
+            "percentual": 26.1591
+        },
+        {
+            "ano": 2022,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 7965,
+            "percentual": 1.4209
+        },
+        {
+            "ano": 2022,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 83545,
+            "percentual": 14.9034
+        },
+        {
+            "ano": 2022,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 395099,
+            "percentual": 70.4808
+        },
+        {
+            "ano": 2022,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 92635,
+            "percentual": 16.5249
+        },
+        {
+            "ano": 2022,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 14691,
+            "percentual": 2.6207
+        },
+        {
+            "ano": 2022,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 13546,
+            "percentual": 2.4164
+        },
+        {
+            "ano": 2022,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 44606,
+            "percentual": 7.9572
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 78819,
+            "percentual": 28.2047
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 28314,
+            "percentual": 10.1319
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 25339,
+            "percentual": 9.0674
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 19616,
+            "percentual": 7.0194
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 15030,
+            "percentual": 5.3784
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 13981,
+            "percentual": 5.003
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 12356,
+            "percentual": 4.4215
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 11791,
+            "percentual": 4.2193
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 11645,
+            "percentual": 4.1671
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 8854,
+            "percentual": 3.1683
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 7577,
+            "percentual": 2.7114
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 6897,
+            "percentual": 2.468
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 4365,
+            "percentual": 1.562
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 4413,
+            "percentual": 1.5792
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 3944,
+            "percentual": 1.4113
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 3837,
+            "percentual": 1.373
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 3103,
+            "percentual": 1.1104
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 2876,
+            "percentual": 1.0292
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 2769,
+            "percentual": 0.9909
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 2657,
+            "percentual": 0.9508
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 2403,
+            "percentual": 0.8599
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 1933,
+            "percentual": 0.6917
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 1999,
+            "percentual": 0.7153
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 1725,
+            "percentual": 0.6173
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 1634,
+            "percentual": 0.5847
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 828,
+            "percentual": 0.2963
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 601,
+            "percentual": 0.2151
+        },
+        {
+            "ano": 2023,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 147,
+            "percentual": 0.0526
+        },
+        {
+            "ano": 2023,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 144280,
+            "percentual": 51.6294
+        },
+        {
+            "ano": 2023,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 135153,
+            "percentual": 48.3634
+        },
+        {
+            "ano": 2023,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 20,
+            "percentual": 0.0072
+        },
+        {
+            "ano": 2023,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2023,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 213240,
+            "percentual": 76.3062
+        },
+        {
+            "ano": 2023,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 62834,
+            "percentual": 22.4846
+        },
+        {
+            "ano": 2023,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 3379,
+            "percentual": 1.2091
+        },
+        {
+            "ano": 2023,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 154691,
+            "percentual": 55.3549
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 50206,
+            "percentual": 17.9658
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 49065,
+            "percentual": 17.5575
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 13442,
+            "percentual": 4.8101
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 3667,
+            "percentual": 1.3122
+        },
+        {
+            "ano": 2023,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 8382,
+            "percentual": 2.9994
+        },
+        {
+            "ano": 2023,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 266800,
+            "percentual": 95.4722
+        },
+        {
+            "ano": 2023,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 4651,
+            "percentual": 1.6643
+        },
+        {
+            "ano": 2023,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 445,
+            "percentual": 0.1592
+        },
+        {
+            "ano": 2023,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 7557,
+            "percentual": 2.7042
+        },
+        {
+            "ano": 2023,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 168535,
+            "percentual": 60.3089
+        },
+        {
+            "ano": 2023,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 75007,
+            "percentual": 26.8406
+        },
+        {
+            "ano": 2023,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 2841,
+            "percentual": 1.0166
+        },
+        {
+            "ano": 2023,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 33070,
+            "percentual": 11.8338
+        },
+        {
+            "ano": 2023,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 226151,
+            "percentual": 80.9263
+        },
+        {
+            "ano": 2023,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 24944,
+            "percentual": 8.926
+        },
+        {
+            "ano": 2023,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 8301,
+            "percentual": 2.9704
+        },
+        {
+            "ano": 2023,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 6077,
+            "percentual": 2.1746
+        },
+        {
+            "ano": 2023,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 13980,
+            "percentual": 5.0026
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 69314,
+            "percentual": 25.8648
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 27049,
+            "percentual": 10.0934
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 26744,
+            "percentual": 9.9796
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 18164,
+            "percentual": 6.778
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 16337,
+            "percentual": 6.0962
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 14608,
+            "percentual": 5.451
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 11978,
+            "percentual": 4.4696
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 10489,
+            "percentual": 3.914
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 10033,
+            "percentual": 3.7439
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 8154,
+            "percentual": 3.0427
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 7222,
+            "percentual": 2.6949
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 6006,
+            "percentual": 2.2412
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 4587,
+            "percentual": 1.7117
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 4366,
+            "percentual": 1.6292
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 4314,
+            "percentual": 1.6098
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 4084,
+            "percentual": 1.524
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 4267,
+            "percentual": 1.5922
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 2925,
+            "percentual": 1.0915
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 2959,
+            "percentual": 1.1042
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 2760,
+            "percentual": 1.0299
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 2069,
+            "percentual": 0.7721
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 2220,
+            "percentual": 0.8284
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 1710,
+            "percentual": 0.6381
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 1671,
+            "percentual": 0.6235
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 1488,
+            "percentual": 0.5553
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 1435,
+            "percentual": 0.5355
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 1027,
+            "percentual": 0.3832
+        },
+        {
+            "ano": 2024,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 6,
+            "percentual": 0.0022
+        },
+        {
+            "ano": 2024,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 138049,
+            "percentual": 51.5135
+        },
+        {
+            "ano": 2024,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 129886,
+            "percentual": 48.4675
+        },
+        {
+            "ano": 2024,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 51,
+            "percentual": 0.019
+        },
+        {
+            "ano": 2024,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2024,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 201045,
+            "percentual": 75.0207
+        },
+        {
+            "ano": 2024,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 63133,
+            "percentual": 23.5583
+        },
+        {
+            "ano": 2024,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 3808,
+            "percentual": 1.421
+        },
+        {
+            "ano": 2024,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 133155,
+            "percentual": 49.6873
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 64907,
+            "percentual": 24.2203
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 31178,
+            "percentual": 11.6342
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 25696,
+            "percentual": 9.5886
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 3962,
+            "percentual": 1.4784
+        },
+        {
+            "ano": 2024,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 9088,
+            "percentual": 3.3912
+        },
+        {
+            "ano": 2024,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 256754,
+            "percentual": 95.8087
+        },
+        {
+            "ano": 2024,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 4817,
+            "percentual": 1.7975
+        },
+        {
+            "ano": 2024,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 612,
+            "percentual": 0.2284
+        },
+        {
+            "ano": 2024,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 5803,
+            "percentual": 2.1654
+        },
+        {
+            "ano": 2024,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 163426,
+            "percentual": 60.983
+        },
+        {
+            "ano": 2024,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 74880,
+            "percentual": 27.9418
+        },
+        {
+            "ano": 2024,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 3385,
+            "percentual": 1.2631
+        },
+        {
+            "ano": 2024,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 26295,
+            "percentual": 9.8121
+        },
+        {
+            "ano": 2024,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 219705,
+            "percentual": 81.9838
+        },
+        {
+            "ano": 2024,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 20730,
+            "percentual": 7.7355
+        },
+        {
+            "ano": 2024,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 8057,
+            "percentual": 3.0065
+        },
+        {
+            "ano": 2024,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 4585,
+            "percentual": 1.7109
+        },
+        {
+            "ano": 2024,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 14909,
+            "percentual": 5.5634
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 79542,
+            "percentual": 23.6426
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 45485,
+            "percentual": 13.5197
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 31899,
+            "percentual": 9.4815
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 23328,
+            "percentual": 6.9339
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 20492,
+            "percentual": 6.0909
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 18354,
+            "percentual": 5.4554
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 14219,
+            "percentual": 4.2264
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 13132,
+            "percentual": 3.9033
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 10706,
+            "percentual": 3.1822
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 10061,
+            "percentual": 2.9905
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 9925,
+            "percentual": 2.95
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 7224,
+            "percentual": 2.1472
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 6744,
+            "percentual": 2.0045
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 5812,
+            "percentual": 1.7275
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 5403,
+            "percentual": 1.606
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 5241,
+            "percentual": 1.5578
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 4210,
+            "percentual": 1.2514
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 4080,
+            "percentual": 1.2127
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 3789,
+            "percentual": 1.1262
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 2706,
+            "percentual": 0.8043
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 2488,
+            "percentual": 0.7395
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 2550,
+            "percentual": 0.7579
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 2342,
+            "percentual": 0.6961
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 1864,
+            "percentual": 0.554
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 1695,
+            "percentual": 0.5038
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 1729,
+            "percentual": 0.5139
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 1404,
+            "percentual": 0.4173
+        },
+        {
+            "ano": 2025,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 11,
+            "percentual": 0.0033
+        },
+        {
+            "ano": 2025,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 173567,
+            "percentual": 51.5901
+        },
+        {
+            "ano": 2025,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 162828,
+            "percentual": 48.3981
+        },
+        {
+            "ano": 2025,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 40,
+            "percentual": 0.0119
+        },
+        {
+            "ano": 2025,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2025,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 246721,
+            "percentual": 73.3339
+        },
+        {
+            "ano": 2025,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 84716,
+            "percentual": 25.1805
+        },
+        {
+            "ano": 2025,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 4998,
+            "percentual": 1.4856
+        },
+        {
+            "ano": 2025,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 154118,
+            "percentual": 45.8091
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 104817,
+            "percentual": 31.1552
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 46706,
+            "percentual": 13.8826
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 17986,
+            "percentual": 5.3461
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 4132,
+            "percentual": 1.2282
+        },
+        {
+            "ano": 2025,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 8676,
+            "percentual": 2.5788
+        },
+        {
+            "ano": 2025,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 322459,
+            "percentual": 95.8459
+        },
+        {
+            "ano": 2025,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 6748,
+            "percentual": 2.0057
+        },
+        {
+            "ano": 2025,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 494,
+            "percentual": 0.1468
+        },
+        {
+            "ano": 2025,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 6734,
+            "percentual": 2.0016
+        },
+        {
+            "ano": 2025,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 212988,
+            "percentual": 63.3073
+        },
+        {
+            "ano": 2025,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 88356,
+            "percentual": 26.2624
+        },
+        {
+            "ano": 2025,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 3127,
+            "percentual": 0.9295
+        },
+        {
+            "ano": 2025,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 31964,
+            "percentual": 9.5008
+        },
+        {
+            "ano": 2025,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 282875,
+            "percentual": 84.0801
+        },
+        {
+            "ano": 2025,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 23045,
+            "percentual": 6.8498
+        },
+        {
+            "ano": 2025,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 9161,
+            "percentual": 2.723
+        },
+        {
+            "ano": 2025,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 6142,
+            "percentual": 1.8256
+        },
+        {
+            "ano": 2025,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 15212,
+            "percentual": 4.5215
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SP'",
+            "quantidade": 55922,
+            "percentual": 22.4677
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MG'",
+            "quantidade": 31952,
+            "percentual": 12.8373
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PR'",
+            "quantidade": 24210,
+            "percentual": 9.7268
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RJ'",
+            "quantidade": 17715,
+            "percentual": 7.1173
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RS'",
+            "quantidade": 16016,
+            "percentual": 6.4347
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SC'",
+            "quantidade": 13575,
+            "percentual": 5.454
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'BA'",
+            "quantidade": 9995,
+            "percentual": 4.0157
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'CE'",
+            "quantidade": 9181,
+            "percentual": 3.6886
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'DF'",
+            "quantidade": 8114,
+            "percentual": 3.26
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MS'",
+            "quantidade": 7202,
+            "percentual": 2.8935
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'GO'",
+            "quantidade": 7089,
+            "percentual": 2.8481
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PE'",
+            "quantidade": 6156,
+            "percentual": 2.4733
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PA'",
+            "quantidade": 5651,
+            "percentual": 2.2704
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PB'",
+            "quantidade": 4865,
+            "percentual": 1.9546
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MT'",
+            "quantidade": 4613,
+            "percentual": 1.8534
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AM'",
+            "quantidade": 4142,
+            "percentual": 1.6641
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'MA'",
+            "quantidade": 3158,
+            "percentual": 1.2688
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'SE'",
+            "quantidade": 3092,
+            "percentual": 1.2423
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AC'",
+            "quantidade": 2853,
+            "percentual": 1.1462
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AL'",
+            "quantidade": 2192,
+            "percentual": 0.8807
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'ES'",
+            "quantidade": 2099,
+            "percentual": 0.8433
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'AP'",
+            "quantidade": 2031,
+            "percentual": 0.816
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RN'",
+            "quantidade": 1923,
+            "percentual": 0.7726
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RR'",
+            "quantidade": 1592,
+            "percentual": 0.6396
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'PI'",
+            "quantidade": 1273,
+            "percentual": 0.5115
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'RO'",
+            "quantidade": 1278,
+            "percentual": 0.5135
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "'TO'",
+            "quantidade": 985,
+            "percentual": 0.3957
+        },
+        {
+            "ano": 2026,
+            "coluna": "SG_UF_NOT",
+            "valor": "<AUSENTE>",
+            "quantidade": 25,
+            "percentual": 0.01
+        },
+        {
+            "ano": 2026,
+            "coluna": "CS_SEXO",
+            "valor": "'M'",
+            "quantidade": 130055,
+            "percentual": 52.2521
+        },
+        {
+            "ano": 2026,
+            "coluna": "CS_SEXO",
+            "valor": "'F'",
+            "quantidade": 118823,
+            "percentual": 47.7394
+        },
+        {
+            "ano": 2026,
+            "coluna": "CS_SEXO",
+            "valor": "'I'",
+            "quantidade": 21,
+            "percentual": 0.0084
+        },
+        {
+            "ano": 2026,
+            "coluna": "CS_SEXO",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2026,
+            "coluna": "TP_IDADE",
+            "valor": "'3'",
+            "quantidade": 179084,
+            "percentual": 71.9505
+        },
+        {
+            "ano": 2026,
+            "coluna": "TP_IDADE",
+            "valor": "'2'",
+            "quantidade": 66196,
+            "percentual": 26.5955
+        },
+        {
+            "ano": 2026,
+            "coluna": "TP_IDADE",
+            "valor": "'1'",
+            "quantidade": 3619,
+            "percentual": 1.454
+        },
+        {
+            "ano": 2026,
+            "coluna": "TP_IDADE",
+            "valor": "<AUSENTE>",
+            "quantidade": 0,
+            "percentual": 0.0
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "'4'",
+            "quantidade": 103247,
+            "percentual": 41.4815
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "'2'",
+            "quantidade": 87101,
+            "percentual": 34.9945
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "'1'",
+            "quantidade": 31634,
+            "percentual": 12.7096
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "'5'",
+            "quantidade": 5888,
+            "percentual": 2.3656
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "'3'",
+            "quantidade": 3277,
+            "percentual": 1.3166
+        },
+        {
+            "ano": 2026,
+            "coluna": "CLASSI_FIN",
+            "valor": "<AUSENTE>",
+            "quantidade": 17752,
+            "percentual": 7.1322
+        },
+        {
+            "ano": 2026,
+            "coluna": "HOSPITAL",
+            "valor": "'1'",
+            "quantidade": 238195,
+            "percentual": 95.6995
+        },
+        {
+            "ano": 2026,
+            "coluna": "HOSPITAL",
+            "valor": "'2'",
+            "quantidade": 4962,
+            "percentual": 1.9936
+        },
+        {
+            "ano": 2026,
+            "coluna": "HOSPITAL",
+            "valor": "'9'",
+            "quantidade": 287,
+            "percentual": 0.1153
+        },
+        {
+            "ano": 2026,
+            "coluna": "HOSPITAL",
+            "valor": "<AUSENTE>",
+            "quantidade": 5455,
+            "percentual": 2.1917
+        },
+        {
+            "ano": 2026,
+            "coluna": "UTI",
+            "valor": "'2'",
+            "quantidade": 159711,
+            "percentual": 64.167
+        },
+        {
+            "ano": 2026,
+            "coluna": "UTI",
+            "valor": "'1'",
+            "quantidade": 61914,
+            "percentual": 24.8752
+        },
+        {
+            "ano": 2026,
+            "coluna": "UTI",
+            "valor": "'9'",
+            "quantidade": 2282,
+            "percentual": 0.9168
+        },
+        {
+            "ano": 2026,
+            "coluna": "UTI",
+            "valor": "<AUSENTE>",
+            "quantidade": 24992,
+            "percentual": 10.041
+        },
+        {
+            "ano": 2026,
+            "coluna": "EVOLUCAO",
+            "valor": "'1'",
+            "quantidade": 197347,
+            "percentual": 79.288
+        },
+        {
+            "ano": 2026,
+            "coluna": "EVOLUCAO",
+            "valor": "'2'",
+            "quantidade": 11669,
+            "percentual": 4.6882
+        },
+        {
+            "ano": 2026,
+            "coluna": "EVOLUCAO",
+            "valor": "'3'",
+            "quantidade": 6056,
+            "percentual": 2.4331
+        },
+        {
+            "ano": 2026,
+            "coluna": "EVOLUCAO",
+            "valor": "'9'",
+            "quantidade": 5300,
+            "percentual": 2.1294
+        },
+        {
+            "ano": 2026,
+            "coluna": "EVOLUCAO",
+            "valor": "<AUSENTE>",
+            "quantidade": 28527,
+            "percentual": 11.4613
+        }
+    ],
+    "perfil_datas": [
+        {
+            "ano": 2019,
+            "coluna": "DT_NOTIFIC",
+            "registros": 48941,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 48941,
+            "data_minima": "2018-12-30T00:00:00.000",
+            "data_maxima": "2023-08-20T00:00:00.000",
+            "validas": 48941,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2019,
+            "coluna": "DT_SIN_PRI",
+            "registros": 48941,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 48941,
+            "data_minima": "2018-12-30T00:00:00.000",
+            "data_maxima": "2019-12-28T00:00:00.000",
+            "validas": 48941,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2020,
+            "coluna": "DT_NOTIFIC",
+            "registros": 1206920,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 1206920,
+            "data_minima": "2019-12-29T00:00:00.000",
+            "data_maxima": "2024-12-26T00:00:00.000",
+            "validas": 1206920,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2020,
+            "coluna": "DT_SIN_PRI",
+            "registros": 1206920,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 1206920,
+            "data_minima": "2019-12-29T00:00:00.000",
+            "data_maxima": "2021-01-02T00:00:00.000",
+            "validas": 1206920,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2021,
+            "coluna": "DT_NOTIFIC",
+            "registros": 1745672,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 1745672,
+            "data_minima": "2021-01-03T00:00:00.000",
+            "data_maxima": "2025-04-13T00:00:00.000",
+            "validas": 1745672,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2021,
+            "coluna": "DT_SIN_PRI",
+            "registros": 1745672,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 1745672,
+            "data_minima": "2021-01-03T00:00:00.000",
+            "data_maxima": "2022-01-01T00:00:00.000",
+            "validas": 1745672,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2022,
+            "coluna": "DT_NOTIFIC",
+            "registros": 560577,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 560577,
+            "data_minima": "2022-01-02T00:00:00.000",
+            "data_maxima": "2025-06-03T00:00:00.000",
+            "validas": 560577,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2022,
+            "coluna": "DT_SIN_PRI",
+            "registros": 560577,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 560577,
+            "data_minima": "2022-01-02T00:00:00.000",
+            "data_maxima": "2022-12-31T00:00:00.000",
+            "validas": 560577,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2023,
+            "coluna": "DT_NOTIFIC",
+            "registros": 279453,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 279453,
+            "data_minima": "2023-01-01T00:00:00.000",
+            "data_maxima": "2025-06-23T00:00:00.000",
+            "validas": 279453,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2023,
+            "coluna": "DT_SIN_PRI",
+            "registros": 279453,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 279453,
+            "data_minima": "2023-01-01T00:00:00.000",
+            "data_maxima": "2023-12-30T00:00:00.000",
+            "validas": 279453,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2024,
+            "coluna": "DT_NOTIFIC",
+            "registros": 267986,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 267986,
+            "data_minima": "2023-12-31T00:00:00.000",
+            "data_maxima": "2025-06-25T00:00:00.000",
+            "validas": 267986,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2024,
+            "coluna": "DT_SIN_PRI",
+            "registros": 267986,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 267986,
+            "data_minima": "2023-12-31T00:00:00.000",
+            "data_maxima": "2024-12-28T00:00:00.000",
+            "validas": 267986,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2025,
+            "coluna": "DT_NOTIFIC",
+            "registros": 336435,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 336435,
+            "data_minima": "2024-12-29T00:00:00.000",
+            "data_maxima": "2026-11-03T00:00:00.000",
+            "validas": 336435,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2025,
+            "coluna": "DT_SIN_PRI",
+            "registros": 336435,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 336435,
+            "data_minima": "2024-12-29T00:00:00.000",
+            "data_maxima": "2026-01-03T00:00:00.000",
+            "validas": 336435,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2026,
+            "coluna": "DT_NOTIFIC",
+            "registros": 248899,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 248899,
+            "data_minima": "2026-01-04T00:00:00.000",
+            "data_maxima": "2026-11-15T00:00:00.000",
+            "validas": 248899,
+            "percentual_validas": 100.0
+        },
+        {
+            "ano": 2026,
+            "coluna": "DT_SIN_PRI",
+            "registros": 248899,
+            "ausentes": 0,
+            "invalidas": 0,
+            "formato_br": 0,
+            "formato_iso": 0,
+            "formato_timestamp": 248899,
+            "data_minima": "2026-01-04T00:00:00.000",
+            "data_maxima": "2026-11-15T00:00:00.000",
+            "validas": 248899,
+            "percentual_validas": 100.0
+        }
+    ],
+    "perfil_idades": [
+        {
+            "ano": 2019,
+            "unidade": "1",
+            "registros": 1792,
+            "validas": 1792,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 54,
+            "idade_minima": 0,
+            "idade_maxima": 47
+        },
+        {
+            "ano": 2019,
+            "unidade": "2",
+            "registros": 12875,
+            "validas": 12875,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 150,
+            "idade_minima": 0,
+            "idade_maxima": 74
+        },
+        {
+            "ano": 2019,
+            "unidade": "3",
+            "registros": 34274,
+            "validas": 34274,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 0,
+            "idade_minima": 1,
+            "idade_maxima": 108
+        },
+        {
+            "ano": 2020,
+            "unidade": "1",
+            "registros": 4226,
+            "validas": 4225,
+            "ausentes": 0,
+            "invalidas": 1,
+            "zeros": 2274,
+            "idade_minima": 0,
+            "idade_maxima": 87
+        },
+        {
+            "ano": 2020,
+            "unidade": "2",
+            "registros": 19648,
+            "validas": 19645,
+            "ausentes": 0,
+            "invalidas": 3,
+            "zeros": 550,
+            "idade_minima": 0,
+            "idade_maxima": 71
+        },
+        {
+            "ano": 2020,
+            "unidade": "3",
+            "registros": 1183046,
+            "validas": 1183046,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 41,
+            "idade_minima": 0,
+            "idade_maxima": 148
+        },
+        {
+            "ano": 2021,
+            "unidade": "1",
+            "registros": 6429,
+            "validas": 6429,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 2847,
+            "idade_minima": 0,
+            "idade_maxima": 66
+        },
+        {
+            "ano": 2021,
+            "unidade": "2",
+            "registros": 45930,
+            "validas": 45923,
+            "ausentes": 0,
+            "invalidas": 7,
+            "zeros": 1028,
+            "idade_minima": 0,
+            "idade_maxima": 71
+        },
+        {
+            "ano": 2021,
+            "unidade": "3",
+            "registros": 1693313,
+            "validas": 1693313,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 27,
+            "idade_minima": 0,
+            "idade_maxima": 150
+        },
+        {
+            "ano": 2022,
+            "unidade": "1",
+            "registros": 4344,
+            "validas": 4344,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 1051,
+            "idade_minima": 0,
+            "idade_maxima": 45
+        },
+        {
+            "ano": 2022,
+            "unidade": "2",
+            "registros": 56224,
+            "validas": 56223,
+            "ausentes": 0,
+            "invalidas": 1,
+            "zeros": 1282,
+            "idade_minima": 0,
+            "idade_maxima": 89
+        },
+        {
+            "ano": 2022,
+            "unidade": "3",
+            "registros": 500009,
+            "validas": 500009,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 8,
+            "idade_minima": 0,
+            "idade_maxima": 136
+        },
+        {
+            "ano": 2023,
+            "unidade": "1",
+            "registros": 3379,
+            "validas": 3379,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 305,
+            "idade_minima": 0,
+            "idade_maxima": 30
+        },
+        {
+            "ano": 2023,
+            "unidade": "2",
+            "registros": 62834,
+            "validas": 62830,
+            "ausentes": 0,
+            "invalidas": 4,
+            "zeros": 1340,
+            "idade_minima": 0,
+            "idade_maxima": 70
+        },
+        {
+            "ano": 2023,
+            "unidade": "3",
+            "registros": 213240,
+            "validas": 213240,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 11,
+            "idade_minima": 0,
+            "idade_maxima": 123
+        },
+        {
+            "ano": 2024,
+            "unidade": "1",
+            "registros": 3808,
+            "validas": 3808,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 242,
+            "idade_minima": 0,
+            "idade_maxima": 30
+        },
+        {
+            "ano": 2024,
+            "unidade": "2",
+            "registros": 63133,
+            "validas": 63129,
+            "ausentes": 0,
+            "invalidas": 4,
+            "zeros": 1345,
+            "idade_minima": 0,
+            "idade_maxima": 88
+        },
+        {
+            "ano": 2024,
+            "unidade": "3",
+            "registros": 201045,
+            "validas": 201045,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 8,
+            "idade_minima": 0,
+            "idade_maxima": 114
+        },
+        {
+            "ano": 2025,
+            "unidade": "1",
+            "registros": 4998,
+            "validas": 4998,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 239,
+            "idade_minima": 0,
+            "idade_maxima": 32
+        },
+        {
+            "ano": 2025,
+            "unidade": "2",
+            "registros": 84716,
+            "validas": 84715,
+            "ausentes": 0,
+            "invalidas": 1,
+            "zeros": 1706,
+            "idade_minima": 0,
+            "idade_maxima": 63
+        },
+        {
+            "ano": 2025,
+            "unidade": "3",
+            "registros": 246721,
+            "validas": 246721,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 15,
+            "idade_minima": 0,
+            "idade_maxima": 141
+        },
+        {
+            "ano": 2026,
+            "unidade": "1",
+            "registros": 3619,
+            "validas": 3619,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 194,
+            "idade_minima": 0,
+            "idade_maxima": 84
+        },
+        {
+            "ano": 2026,
+            "unidade": "2",
+            "registros": 66196,
+            "validas": 66196,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 1399,
+            "idade_minima": 0,
+            "idade_maxima": 11
+        },
+        {
+            "ano": 2026,
+            "unidade": "3",
+            "registros": 179084,
+            "validas": 179084,
+            "ausentes": 0,
+            "invalidas": 0,
+            "zeros": 6,
+            "idade_minima": 0,
+            "idade_maxima": 143
+        }
+    ],
+    "consistencia_cronologica": [
+        {
+            "ano": 2019,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2020,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2021,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2022,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2023,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2024,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2025,
+            "sintomas_apos_notificacao": 0
+        },
+        {
+            "ano": 2026,
+            "sintomas_apos_notificacao": 0
+        }
+    ],
+    "anomalias_idade": [
+        {
+            "ano": 2019,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'47'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2019,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'74'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2019,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'50'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'65'",
+            "quantidade": 3
+        },
+        {
+            "ano": 2020,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 41
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'81'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'121'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'49'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'17'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'148'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-3'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'138'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2020,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-1'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'62'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'135'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'64'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'29'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'87'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'71'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'73'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'36'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'50'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'66'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Conversão rejeitada",
+            "unidade": "1",
+            "valor_original": "'-1'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2020,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'70'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-5'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 27
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'65'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-1'",
+            "quantidade": 3
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'66'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'64'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'27'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'70'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'124'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-9'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'127'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'61'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'49'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'136'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'43'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-6'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'71'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'150'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-2'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2021,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'60'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'21'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'41'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 8
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'136'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-9'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'31'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'122'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'123'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'33'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'89'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'45'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2022,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'66'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-5'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2023,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-2'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'24'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'70'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'46'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 11
+        },
+        {
+            "ano": 2023,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-3'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'40'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'14'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'18'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'12'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'49'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'123'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2023,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'121'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-1'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-4'",
+            "quantidade": 2
+        },
+        {
+            "ano": 2024,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'18'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 8
+        },
+        {
+            "ano": 2024,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-2'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'12'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'88'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'80'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2024,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'61'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'37'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'141'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 15
+        },
+        {
+            "ano": 2025,
+            "motivo": "Conversão rejeitada",
+            "unidade": "2",
+            "valor_original": "'-1'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'32'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'13'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2025,
+            "motivo": "Acima de 11 meses",
+            "unidade": "2",
+            "valor_original": "'63'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2026,
+            "motivo": "Zero anos",
+            "unidade": "3",
+            "valor_original": "'0'",
+            "quantidade": 6
+        },
+        {
+            "ano": 2026,
+            "motivo": "Acima de 30 dias",
+            "unidade": "1",
+            "valor_original": "'84'",
+            "quantidade": 1
+        },
+        {
+            "ano": 2026,
+            "motivo": "Acima de 120 anos",
+            "unidade": "3",
+            "valor_original": "'143'",
+            "quantidade": 1
+        }
+    ]
+}
