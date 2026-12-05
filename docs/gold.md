@@ -8,7 +8,7 @@ O objetivo é demonstrar conceitos de engenharia de dados, priorizando integrida
 
 ## 2. Arquitetura
 
-A Gold utiliza uma arquitetura híbrida, composta por uma tabela multidimensional agregada e, conforme a necessidade identificada nos testes de desempenho, agregações específicas para consultas frequentes.
+A Gold utilizará uma arquitetura híbrida, composta por uma tabela multidimensional agregada e, conforme a necessidade identificada nos testes de desempenho, agregações específicas para consultas frequentes.
 
 Os arquivos serão armazenados no formato Parquet, separados por ano de origem.
 
@@ -118,7 +118,56 @@ O processamento deverá ocorrer em uma área temporária, preservando a versão 
 
 ## 12. Resultados e desempenho
 
-A preencher após a implementação e os testes.
+O processamento multidimensional foi realizado sobre
+os oito arquivos anuais da camada Silver, abrangendo
+o período de 2019 a 2026.
+
+| Indicador | Resultado |
+|---|---:|
+| Arquivos processados | 8 |
+| Registros de entrada | 4.694.883 |
+| Linhas agregadas | 2.210.092 |
+| Dimensões | 7 |
+| Métricas | 4 |
+| Armazenamento Silver | 29,00 MiB |
+| Armazenamento Gold | 10,50 MiB |
+| Redução de armazenamento | 63,80% |
+| Redução de linhas após agregação | 76,46% |
+| Tempo acumulado de geração | 7,3963 s |
+
+A redução de linhas considera as duas referências
+temporais antes da agregação.
+
+### 12.1. Desempenho das consultas
+
+Cada cenário foi executado cinco vezes sobre os dados
+carregados em memória.
+
+| Cenário | Tempo mediano |
+|---|---:|
+| Agrupamento diário | 115,64 ms |
+| Agrupamento mensal | 113,26 ms |
+| Agrupamento anual | 103,34 ms |
+| Filtros combinados | 35,09 ms |
+
+Os testes demonstraram desempenho satisfatório da
+tabela multidimensional nos cenários avaliados.
+
+As medições não incluem a renderização dos gráficos
+nem o tempo de resposta completo do Streamlit.
+
+### 12.2. Decisão arquitetural
+
+Com base nos resultados experimentais, optou-se pela
+utilização inicial da tabela multidimensional como
+estrutura analítica principal.
+
+A implementação de agregações específicas ficou
+condicionada à identificação de gargalos durante
+os testes de desempenho do dashboard.
+
+Essa decisão reduz a complexidade do pipeline,
+evita redundância e facilita a atualização incremental.
 
 ## 13. Limitações
 
