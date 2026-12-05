@@ -1,0 +1,58 @@
+{
+    "schema_versao": 1,
+    "contrato_versao": "1.0",
+    "etapa": "gold_multidimensional",
+    "ano": 2026,
+    "arquivo_silver": "srag_2026.parquet",
+    "registros_entrada": 248899,
+    "total_blocos": 3,
+    "linhas_agregadas_parciais": 331645,
+    "linhas_gold": 235059,
+    "metricas_entrada": {
+        "total_registros": 248899,
+        "total_hospitalizacoes": 238195,
+        "total_uti": 61914,
+        "total_obitos": 11669
+    },
+    "duracao_segundos": 0.2859,
+    "arquivo_gold": "gold_2026.parquet",
+    "sha256_gold": "63ab7fee73995a2e72e996d02e12d555103fd0c826d4b87ef66542ae810e1207",
+    "tamanho_bytes": 1046881,
+    "total_colunas": 11,
+    "row_groups": 3,
+    "compressao": "snappy",
+    "status": "validado_tecnicamente",
+    "sha256_silver": "4e940295e95186eba7b1bf63092fdd3fdd495c5e056b5a0c539bc8454a18323f",
+    "metricas_por_referencia": {
+        "Sintomas": {
+            "total_registros": 248899,
+            "total_hospitalizacoes": 238195,
+            "total_uti": 61914,
+            "total_obitos": 11669
+        },
+        "Notificação": {
+            "total_registros": 248899,
+            "total_hospitalizacoes": 238195,
+            "total_uti": 61914,
+            "total_obitos": 11669
+        }
+    },
+    "dimensoes": [
+        "data_referencia",
+        "tipo_referencia",
+        "uf_notificacao",
+        "classificacao_final",
+        "faixa_etaria",
+        "sexo",
+        "ano_fonte"
+    ],
+    "metricas": [
+        "total_registros",
+        "total_hospitalizacoes",
+        "total_uti",
+        "total_obitos"
+    ],
+    "inicio_utc": "2026-12-05T19:39:57.405301+00:00",
+    "fim_utc": "2026-12-05T19:39:57.926795+00:00",
+    "duracao_total_segundos": 0.5215
+}
