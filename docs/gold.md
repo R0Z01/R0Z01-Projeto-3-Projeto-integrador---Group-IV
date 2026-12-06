@@ -8,9 +8,9 @@ O objetivo é demonstrar conceitos de engenharia de dados, priorizando integrida
 
 ## 2. Arquitetura
 
-A Gold utilizará uma arquitetura híbrida, composta por uma tabela multidimensional agregada e, conforme a necessidade identificada nos testes de desempenho, agregações específicas para consultas frequentes.
+A Gold utiliza uma tabela multidimensional agregada como estrutura analítica principal. Agregações específicas para consultas frequentes são uma possibilidade futura, condicionada à identificação de gargalos no dashboard.
 
-Os arquivos serão armazenados no formato Parquet, separados por ano de origem.
+Os arquivos são armazenados no formato Parquet, separados por ano de origem.
 
 ## 3. Contrato de dados
 
@@ -30,17 +30,17 @@ Os arquivos serão armazenados no formato Parquet, separados por ano de origem.
 
 ## 4. Dimensão temporal
 
-A granularidade da Gold será diária, permitindo agrupamentos diários, mensais e anuais no dashboard.
+A granularidade da Gold é diária, permitindo agrupamentos diários, mensais e anuais no dashboard.
 
 O usuário poderá alternar entre a data dos primeiros sintomas e a data de notificação.
 
-As duas referências temporais serão agregadas separadamente. Suas métricas não deverão ser somadas entre si, evitando a dupla contagem dos registros.
+As duas referências temporais são agregadas separadamente. Suas métricas não deverão ser somadas entre si, evitando a dupla contagem dos registros.
 
-O ano de origem do arquivo será preservado independentemente do ano da data de referência.
+O ano de origem do arquivo é preservado independentemente do ano da data de referência.
 
 ## 5. Faixas etárias
 
-As faixas serão derivadas da coluna idade_anos da Silver.
+As faixas são derivadas da coluna idade_anos da Silver.
 
 | Faixa etária | Intervalo |
 |---|---|
@@ -53,7 +53,7 @@ As faixas serão derivadas da coluna idade_anos da Silver.
 | 60–79 anos | 60 ≤ idade < 80 |
 | 80 anos ou mais | idade ≥ 80 |
 
-Registros sem idade analítica válida serão preservados em uma categoria explícita de informação desconhecida.
+Registros sem idade analítica válida são preservados em uma categoria explícita de informação desconhecida.
 
 ## 6. Métricas e indicadores
 
@@ -66,40 +66,42 @@ Registros sem idade analítica válida serão preservados em uma categoria expl�
 - Distribuição etária: total de registros por faixa etária.
 - Distribuição geográfica: total de registros por UF de notificação.
 
-As proporções serão calculadas após a aplicação dos filtros.
+As proporções devem ser calculadas após a aplicação dos filtros no dashboard.
 
 ## 7. Tratamento de informações desconhecidas
 
-Valores ausentes, ignorados ou inválidos serão preservados conforme as informações disponíveis na Silver.
+Valores ausentes, ignorados ou inválidos são preservados conforme as informações disponíveis na Silver.
 
-Informações desconhecidas não serão interpretadas como respostas negativas. Nenhum registro será descartado exclusivamente pela ausência de uma dimensão analítica.
+Informações desconhecidas não são interpretadas como respostas negativas. Nenhum registro é descartado exclusivamente pela ausência de uma dimensão analítica.
 
 ## 8. Organização dos arquivos
 
-A estrutura prevista para a camada Gold é:
+A estrutura implementada, relativa à raiz da base original ou da versão ativa, é:
 
 ```text
 data/gold/
-├── multidimensional/
-├── temporal/
-├── etiologica/
-├── geografica/
-└── etaria/
+└── multidimensional/
+    ├── gold_2019.parquet
+    ├── ...
+    └── gold_2026.parquet
+metadata/
+├── gold_2019.json
+├── ...
+├── gold_2026.json
+└── gold_consolidado.json
 ```
 
-Os arquivos de cada agregação serão separados por ano de origem.
-
-A implementação das agregações específicas será orientada pelos resultados dos testes de desempenho da tabela multidimensional.
+Os arquivos são separados por ano de origem. Não há dependência de tabelas específicas temporais, etiológicas, geográficas ou etárias: essas consultas utilizam a tabela multidimensional. A criação de agregações adicionais permanece condicionada aos resultados dos testes do dashboard.
 
 ## 9. Estratégia de processamento
 
-O processamento será realizado no notebook 03_gold.ipynb, utilizando os arquivos Parquet e os metadados produzidos pela Silver.
+O processamento é realizado no notebook `03_gold.ipynb`, utilizando os arquivos Parquet e os metadados produzidos pela Silver.
 
-Serão utilizados Pandas e PyArrow para leitura, enriquecimento, agregação, validação e armazenamento dos dados.
+São utilizados Pandas e PyArrow para leitura, enriquecimento, agregação, validação e armazenamento dos dados.
 
 ## 10. Validação
 
-A validação deverá verificar:
+A validação da implementação considera:
 
 - Integridade dos arquivos de entrada.
 - Compatibilidade com o contrato da Silver.
@@ -108,15 +110,18 @@ A validação deverá verificar:
 - Validade das dimensões.
 - Preservação da rastreabilidade.
 - Compatibilidade com o esquema da Gold.
-- Equivalência entre agregações específicas e multidimensionais, quando aplicável.
+
+A equivalência com agregações específicas deverá ser verificada caso sejam implementadas futuramente.
 
 ## 11. Atualização incremental
 
-O dashboard deverá disponibilizar um mecanismo de atualização que identifique alterações na fonte oficial e reprocesse somente os anos afetados.
+O orquestrador `pipeline.py` identifica alterações nas fontes oficiais e seleciona os anos afetados para processamento nas três camadas. A Gold agrega somente as saídas Silver desses anos. Os demais arquivos são preservados na nova versão, e os metadados consolidados são reconstruídos.
 
-O processamento deverá ocorrer em uma área temporária, preservando a versão anterior até que todas as etapas sejam validadas.
+O processamento ocorre em um workspace isolado. Após a validação física dos arquivos e das contagens, o manifesto `active.json` é substituído atomicamente para ativar a nova versão. A versão anterior permanece disponível. A integração do mecanismo de atualização sob demanda ao dashboard ainda está pendente de validação. Consulte [a documentação do orquestrador](pipeline.md).
 
 ## 12. Resultados e desempenho
+
+Os resultados de geração e os benchmarks abaixo referem-se à base original, anterior à atualização incremental.
 
 O processamento multidimensional foi realizado sobre
 os oito arquivos anuais da camada Silver, abrangendo
@@ -168,6 +173,23 @@ os testes de desempenho do dashboard.
 
 Essa decisão reduz a complexidade do pipeline,
 evita redundância e facilita a atualização incremental.
+
+### 12.3. Primeira atualização incremental
+
+A execução real em 5 de dezembro de 2026 reprocessou os anos de 2025 e 2026 e preservou 2019 a 2024. Os indicadores consolidados, considerando a referência temporal `Sintomas`, foram:
+
+| Indicador | Base original | Base atualizada | Diferença |
+|---|---:|---:|---:|
+| Registros | 4.694.883 | 4.703.866 | +8.983 |
+| Hospitalizações | 4.461.948 | 4.470.308 | +8.360 |
+| Internações em UTI | 1.325.980 | 1.328.344 | +2.364 |
+| Óbitos por SRAG (evolução `Óbito`) | 937.415 | 937.823 | +408 |
+
+As diferenças são alterações entre versões dos arquivos, não contagens de eventos necessariamente ocorridos entre as coletas. A nova consulta às fontes não identificou outras alterações.
+
+O volume de coleta incremental informado pelo inventário HTTP foi de 640,57 MiB, contra aproximadamente 4,70 GiB para uma coleta integral (economia estimada de 86,7% na transferência dos CSVs). Seis dos oito anos dispensaram reprocessamento.
+
+Os benchmarks da base original não foram reaproveitados como medições da nova versão. O relatório `gold_consolidado.json` da versão publicada sinaliza que não foram executados novos benchmarks. Os valores atuais de armazenamento, quantidade de linhas agregadas e duração de geração devem ser consultados nos metadados da versão ativa.
 
 ## 13. Limitações
 
