@@ -20,3 +20,6 @@ data/gold/*
 !data/bronze/.gitkeep
 !data/silver/.gitkeep
 !data/gold/.gitkeep
+
+# Arquivos operacionais do pipeline incremental
+/data/.pipeline/
