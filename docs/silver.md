@@ -160,25 +160,27 @@ Durante o mapeamento dos lotes anuais da Bronze contra o dicionário oficial, de
 - **2019:** Base pré-pandêmica com volume reduzido (`48.941` registros) e ausência do código `5` (COVID-19) em `CLASSI_FIN`, introduzido apenas na revisão da ficha em 2020.
 - **2020–2021:** Pico expressivo de notificações (`1,20M` e `1,74M` registros), concentrando a maior parte dos casos de `unidade_nao_padronizada` (recém-nascidos e lactentes registrados em dias/meses acima do limite padrão) e variações de formatação de data (`DD/MM/AAAA` vs. timestamps ISO).
 - **2022–2025:** Estabilização do esquema e consolidação do preenchimento das cinco categorias de `CLASSI_FIN`.
-- **2026:** Lote parcial referente ao ano epidemiológico em curso (`248.899` registros até a data de extração), sujeito a revisões retrospectivas de `CLASSI_FIN` e `EVOLUCAO` nas atualizações semanais do OpenDataSUS.
+- **2026:** Lote parcial referente ao ano epidemiológico em curso (`248.899` registros na base original), sujeito a revisões retrospectivas de `CLASSI_FIN` e `EVOLUCAO` nas atualizações semanais do OpenDataSUS.
 
 ### 4.8. Preservação dos registros
 
 Nenhum registro é descartado durante o processamento da Silver. Campos inválidos são tratados individualmente, permitindo que os demais atributos válidos do mesmo paciente continuem disponíveis para análise. Os arquivos CSV originais permanecem intactos na camada Bronze.
 
-## 5. Processamento incremental
+## 5. Processamento em blocos e atualização incremental
 
-O processamento utiliza blocos (*chunks*) de até `100.000` registros. Cada bloco passa pelas etapas de leitura, transformação, conversão para PyArrow, gravação em Parquet e acumulação das métricas de qualidade. Os arquivos são inicialmente gravados em diretórios temporários e publicados após a validação integral do ano.
+O processamento utiliza blocos (*chunks*) de até `100.000` registros. Cada bloco passa pelas etapas de leitura, transformação, conversão para PyArrow, gravação em Parquet e acumulação das métricas de qualidade. Os arquivos são inicialmente gravados em diretórios temporários e disponibilizados após a validação integral do ano.
+
+O processamento em blocos limita o consumo de memória. Já a atualização incremental por ano é coordenada pelo `pipeline.py`: apenas os anos alterados na Bronze são selecionados para transformação; os arquivos e metadados dos demais anos são preservados na nova versão. Os relatórios globais são reconstruídos e a versão completa é validada antes de sua ativação por manifesto. Consulte [a documentação do orquestrador](pipeline.md).
 
 ## 6. Armazenamento
 
-Os arquivos são armazenados em `data/silver/`, seguindo o padrão `srag_ANO.parquet`:
+Os arquivos são armazenados em `data/silver/`, relativamente à raiz da base original ou da versão ativa, seguindo o padrão `srag_ANO.parquet`:
 
 - **Formato:** Apache Parquet
 - **Compressão:** Snappy
 - **Organização:** arquivos anuais (`2019` a `2026`)
 - **Esquema:** 14 colunas padronizadas
-- **Total de row groups:** 51 na versão processada
+- **Total de row groups:** 51 na base original (referência histórica)
 
 ## 7. Metadados
 
@@ -192,6 +194,10 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 
 ## 8. Resultados
 
+### 8.1. Base original
+
+As tabelas abaixo documentam a base anterior à primeira atualização incremental, não os valores da versão ativa.
+
 | Ano | Registros | Tamanho Silver (MiB) |
 |---|---:|---:|
 | 2019 | 48.941 | 0,30 |
@@ -204,7 +210,7 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 | 2026 | 248.899 | 1,55 |
 | **Total** | **4.694.883** | **29,00** |
 
-### Qualidade consolidada das idades
+### Qualidade consolidada das idades (base original)
 
 | Categoria | Registros |
 |---|---:|
@@ -213,6 +219,12 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 | `acima_limite_analitico` | 18 |
 | `invalida` | 21 |
 
+### 8.2. Primeira atualização incremental
+
+Em 5 de dezembro de 2026, foram reprocessados os arquivos de 2025 e 2026, com versões oficiais de 30/11/2026. Os anos de 2019 a 2024 foram preservados, com hashes SHA-256 correspondentes aos da base original. O total consolidado passou de **4.694.883 para 4.703.866 registros** (+8.983). A integridade física e a coerência das contagens foram verificadas antes da publicação.
+
+Os tamanhos anuais, os row groups e a distribuição de qualidade das idades apresentados na seção 8.1 são históricos. Para consultar os valores de uma versão publicada, utilize seus metadados `silver_ANO.json` e `silver_consolidado.json`.
+
 ## 9. Limitações e pendências
 
 - Os valores ausentes não são imputados.
@@ -220,27 +232,27 @@ Os metadados incluem hashes SHA-256, contagens de registros, tamanho dos arquivo
 - A categoria `Ignorado` deve ser considerada separadamente na elaboração dos indicadores da camada Gold.
 - Os registros não foram submetidos à deduplicação de casos; cada linha representa uma ficha notificada.
 - Os arquivos de 2026 representam um ano epidemiológico ainda incompleto.
-- A atualização de arquivos Bronze exige reprocessamento deliberado da Silver.
+- A atualização de arquivos Bronze exige reprocessamento dos anos afetados na Silver, automatizado pelo orquestrador sob demanda.
 - Os arquivos Parquet são produzidos localmente e não são distribuídos pelo GitHub.
 - Metadados versionados sem os respectivos arquivos Parquet locais exigem tratamento antes da regeneração.
 - A regeneração da Silver foi validada para 2019 em ambiente Linux.
 - A compatibilidade com Windows permanece pendente de validação.
 - A ratificação do contrato de dados e os testes independentes da equipe permanecem pendentes.
-- O teste completo de reexecução do notebook (`notebooks/02_silver.ipynb`) permanece pendente para ratificação final.
+- A execução incremental da Silver foi validada com dados oficiais de 2025 e 2026. A reprodução integral em clone independente e a ratificação final pela dupla permanecem pendentes.
 
 ## 10. Integração com a camada Gold
 
-A camada Gold utilizará exclusivamente os arquivos Parquet tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
+A camada Gold utiliza exclusivamente os arquivos Parquet tratados da Silver como fonte para a construção de agregações, indicadores epidemiológicos e estruturas destinadas ao dashboard Streamlit.
 
 ## 11. Reexecução e validação
 
 ### 11.1. Reexecução e regeneração
 
-O pipeline verifica a existência dos arquivos Parquet e seus respectivos metadados antes do processamento.
+Na execução do notebook, o pipeline verifica a existência dos arquivos Parquet e seus respectivos metadados antes do processamento.
 
 Arquivos existentes e íntegros são reutilizados, evitando processamento redundante. Quando existem metadados, mas o Parquet correspondente está ausente, os dados são regenerados a partir da Bronze.
 
-Arquivos Parquet sem metadados ou com falhas de integridade exigem verificação manual.
+Arquivos Parquet sem metadados ou com falhas de integridade exigem verificação manual. Na atualização incremental, a geração dos anos selecionados ocorre em um workspace isolado, sem substituir a base ativa durante o processamento.
 
 ### 11.2. Validação da quantidade de registros
 
