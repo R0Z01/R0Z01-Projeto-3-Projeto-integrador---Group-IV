@@ -2,7 +2,7 @@
     "schema_versao": 1,
     "contrato_versao": "1.0",
     "etapa": "gold_multidimensional",
-    "gerado_em_utc": "2026-12-05T20:05:50.239990+00:00",
+    "gerado_em_utc": "2026-12-07T10:38:04.157447+00:00",
     "anos_processados": [
         2019,
         2020,
@@ -13,6 +13,7 @@
         2025,
         2026
     ],
+    "escopo": "completo",
     "total_arquivos": 8,
     "total_registros_silver": 4694883,
     "total_linhas_gold": 2210092,
@@ -23,39 +24,39 @@
         "reducao_linhas_percentual": 76.4628
     },
     "desempenho": {
-        "tempo_acumulado_geracao_s": 7.3963,
+        "tempo_acumulado_geracao_s": 20.0639,
         "benchmark_consultas": [
             {
                 "cenario": "Base completa — Diário",
                 "registros_representados": 4694883,
-                "tempo_minimo_ms": 114.8400399998,
-                "tempo_mediano_ms": 117.607917,
-                "tempo_maximo_ms": 120.1771599999
+                "tempo_minimo_ms": 320.6190000001,
+                "tempo_mediano_ms": 348.6978999999,
+                "tempo_maximo_ms": 376.9981000005
             },
             {
                 "cenario": "Base completa — Mensal",
                 "registros_representados": 4694883,
-                "tempo_minimo_ms": 116.1384229999,
-                "tempo_mediano_ms": 116.376854,
-                "tempo_maximo_ms": 117.5234769998
+                "tempo_minimo_ms": 315.3764999997,
+                "tempo_mediano_ms": 320.7821000005,
+                "tempo_maximo_ms": 370.6296
             },
             {
                 "cenario": "Base completa — Anual",
                 "registros_representados": 4694883,
-                "tempo_minimo_ms": 108.7498100005,
-                "tempo_mediano_ms": 110.1917559999,
-                "tempo_maximo_ms": 116.0592050001
+                "tempo_minimo_ms": 294.3983000005,
+                "tempo_mediano_ms": 303.5839000004,
+                "tempo_maximo_ms": 315.114
             },
             {
                 "cenario": "Filtros combinados",
                 "registros_representados": 9224,
-                "tempo_minimo_ms": 33.1098000006,
-                "tempo_mediano_ms": 33.7600270004,
-                "tempo_maximo_ms": 41.065507
+                "tempo_minimo_ms": 73.1464,
+                "tempo_mediano_ms": 76.6334,
+                "tempo_maximo_ms": 95.5641
             }
         ],
         "memoria_dataframe_mib": 140.0566,
-        "tempo_mediano_carregamento_s": 0.0789
+        "tempo_mediano_carregamento_s": 0.1103
     },
     "arquitetura": {
         "modelo_atual": "multidimensional",
@@ -117,7 +118,7 @@
                 "total_uti": 17369,
                 "total_obitos": 5423
             },
-            "duracao_segundos": 0.0717,
+            "duracao_segundos": 0.1745,
             "arquivo_gold": "gold_2019.parquet",
             "sha256_gold": "ac7bcd37c0d130988a2f5df8289f8d74644722b687ebe9fa3094d5f9ded75a5e",
             "tamanho_bytes": 282577,
@@ -155,9 +156,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:27:54.397715+00:00",
-            "fim_utc": "2026-12-05T19:27:54.535208+00:00",
-            "duracao_total_segundos": 0.1375
+            "inicio_utc": "2026-12-07T10:37:37.245252+00:00",
+            "fim_utc": "2026-12-07T10:37:37.644630+00:00",
+            "duracao_total_segundos": 0.399
         },
         "2020": {
             "schema_versao": 1,
@@ -175,7 +176,7 @@
                 "total_uti": 350751,
                 "total_obitos": 315445
             },
-            "duracao_segundos": 1.3593,
+            "duracao_segundos": 3.2765,
             "arquivo_gold": "gold_2020.parquet",
             "sha256_gold": "a04e9a04882ffcee62da454d517fc76ee94912f5aab153c548f86fe254cd3238",
             "tamanho_bytes": 1939422,
@@ -213,9 +214,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:50.660638+00:00",
-            "fim_utc": "2026-12-05T19:39:52.372777+00:00",
-            "duracao_total_segundos": 1.7121
+            "inicio_utc": "2026-12-07T10:37:38.637970+00:00",
+            "fim_utc": "2026-12-07T10:37:42.963010+00:00",
+            "duracao_total_segundos": 4.325
         },
         "2021": {
             "schema_versao": 1,
@@ -233,7 +234,7 @@
                 "total_uti": 511061,
                 "total_obitos": 443524
             },
-            "duracao_segundos": 1.7844,
+            "duracao_segundos": 4.4205,
             "arquivo_gold": "gold_2021.parquet",
             "sha256_gold": "2f972c9c931deb062bddbdf9bbad6f87ec868f126b5758414b1299abc55e1c4f",
             "tamanho_bytes": 2430623,
@@ -271,9 +272,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:52.374257+00:00",
-            "fim_utc": "2026-12-05T19:39:54.595042+00:00",
-            "duracao_total_segundos": 2.2208
+            "inicio_utc": "2026-12-07T10:37:42.990585+00:00",
+            "fim_utc": "2026-12-07T10:37:48.871094+00:00",
+            "duracao_total_segundos": 5.8807
         },
         "2022": {
             "schema_versao": 1,
@@ -291,7 +292,7 @@
                 "total_uti": 146642,
                 "total_obitos": 92635
             },
-            "duracao_segundos": 0.6277,
+            "duracao_segundos": 1.6326,
             "arquivo_gold": "gold_2022.parquet",
             "sha256_gold": "e95ef861bd09f5f95d4a434e99a4cb555b6da06a6c7055efabdc686807dc04fe",
             "tamanho_bytes": 1605457,
@@ -329,9 +330,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:54.596866+00:00",
-            "fim_utc": "2026-12-05T19:39:55.530242+00:00",
-            "duracao_total_segundos": 0.9334
+            "inicio_utc": "2026-12-07T10:37:48.878091+00:00",
+            "fim_utc": "2026-12-07T10:37:51.471624+00:00",
+            "duracao_total_segundos": 2.5939
         },
         "2023": {
             "schema_versao": 1,
@@ -349,7 +350,7 @@
                 "total_uti": 75007,
                 "total_obitos": 24944
             },
-            "duracao_segundos": 0.3499,
+            "duracao_segundos": 0.854,
             "arquivo_gold": "gold_2023.parquet",
             "sha256_gold": "41182fcae1ea4ad33a2cca982e41bf5fad1e2ffc4751fce99071e40ebb4e6e8f",
             "tamanho_bytes": 1161902,
@@ -387,9 +388,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:55.530928+00:00",
-            "fim_utc": "2026-12-05T19:39:56.131906+00:00",
-            "duracao_total_segundos": 0.601
+            "inicio_utc": "2026-12-07T10:37:51.478621+00:00",
+            "fim_utc": "2026-12-07T10:37:53.133645+00:00",
+            "duracao_total_segundos": 1.6554
         },
         "2024": {
             "schema_versao": 1,
@@ -407,7 +408,7 @@
                 "total_uti": 74880,
                 "total_obitos": 20730
             },
-            "duracao_segundos": 0.3342,
+            "duracao_segundos": 0.8512,
             "arquivo_gold": "gold_2024.parquet",
             "sha256_gold": "470200e78c92f4a0c93b35ea030b37a03ecbf30acc718cb4de146b250eda61b1",
             "tamanho_bytes": 1198887,
@@ -445,9 +446,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:56.133150+00:00",
-            "fim_utc": "2026-12-05T19:39:56.719965+00:00",
-            "duracao_total_segundos": 0.5868
+            "inicio_utc": "2026-12-07T10:37:53.160641+00:00",
+            "fim_utc": "2026-12-07T10:37:54.827409+00:00",
+            "duracao_total_segundos": 1.6662
         },
         "2025": {
             "schema_versao": 1,
@@ -465,7 +466,7 @@
                 "total_uti": 88356,
                 "total_obitos": 23045
             },
-            "duracao_segundos": 0.4047,
+            "duracao_segundos": 1.1475,
             "arquivo_gold": "gold_2025.parquet",
             "sha256_gold": "0d1fabe338f150ee444d0f7169d8edf5d70caa57760ddd22bf853eae89937d61",
             "tamanho_bytes": 1341168,
@@ -503,9 +504,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:56.721457+00:00",
-            "fim_utc": "2026-12-05T19:39:57.404656+00:00",
-            "duracao_total_segundos": 0.6832
+            "inicio_utc": "2026-12-07T10:37:54.833438+00:00",
+            "fim_utc": "2026-12-07T10:37:56.869672+00:00",
+            "duracao_total_segundos": 2.0363
         },
         "2026": {
             "schema_versao": 1,
@@ -523,7 +524,7 @@
                 "total_uti": 61914,
                 "total_obitos": 11669
             },
-            "duracao_segundos": 0.2859,
+            "duracao_segundos": 0.7661,
             "arquivo_gold": "gold_2026.parquet",
             "sha256_gold": "63ab7fee73995a2e72e996d02e12d555103fd0c826d4b87ef66542ae810e1207",
             "tamanho_bytes": 1046881,
@@ -561,9 +562,9 @@
                 "total_uti",
                 "total_obitos"
             ],
-            "inicio_utc": "2026-12-05T19:39:57.405301+00:00",
-            "fim_utc": "2026-12-05T19:39:57.926795+00:00",
-            "duracao_total_segundos": 0.5215
+            "inicio_utc": "2026-12-07T10:37:56.875667+00:00",
+            "fim_utc": "2026-12-07T10:37:58.383567+00:00",
+            "duracao_total_segundos": 1.5074
         }
     },
     "status": "validado_tecnicamente"

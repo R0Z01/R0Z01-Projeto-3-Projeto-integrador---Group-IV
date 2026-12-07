@@ -14,7 +14,7 @@
         "total_uti": 350751,
         "total_obitos": 315445
     },
-    "duracao_segundos": 1.3593,
+    "duracao_segundos": 3.2765,
     "arquivo_gold": "gold_2020.parquet",
     "sha256_gold": "a04e9a04882ffcee62da454d517fc76ee94912f5aab153c548f86fe254cd3238",
     "tamanho_bytes": 1939422,
@@ -52,7 +52,7 @@
         "total_uti",
         "total_obitos"
     ],
-    "inicio_utc": "2026-12-05T19:39:50.660638+00:00",
-    "fim_utc": "2026-12-05T19:39:52.372777+00:00",
-    "duracao_total_segundos": 1.7121
+    "inicio_utc": "2026-12-07T10:37:38.637970+00:00",
+    "fim_utc": "2026-12-07T10:37:42.963010+00:00",
+    "duracao_total_segundos": 4.325
 }

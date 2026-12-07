@@ -7,7 +7,7 @@
   "linhas_estrutura_invalida": 0,
   "codificacao_utilizada": "latin-1",
   "criterio_codificacao": "Sem BOM; codificação presumida, não detectada automaticamente",
-  "data_analise_utc": "2026-11-20T21:57:12.196481+00:00",
+  "data_analise_utc": "2026-12-07T10:29:47.203512+00:00",
   "campos_analisados": {
     "NU_NOTIFIC": {
       "valores_vazios": 0,
@@ -45,5 +45,6 @@
       "valores_vazios": 26295,
       "percentual_vazio": 9.8121
     }
-  }
+  },
+  "sha256": "b516f6eae61203dae757c3fef0f46a8b61f9de202199c7b8e682212a0d94a8a4"
 }

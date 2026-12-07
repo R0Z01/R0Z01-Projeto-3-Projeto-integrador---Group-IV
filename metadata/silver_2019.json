@@ -11,9 +11,9 @@
     "total_colunas": 14,
     "total_blocos": 1,
     "row_groups": 1,
-    "inicio_utc": "2026-11-30T03:56:41.739960+00:00",
-    "fim_utc": "2026-11-30T03:56:42.123410+00:00",
-    "duracao_segundos": 0.38,
+    "inicio_utc": "2026-12-07T10:33:29.059675+00:00",
+    "fim_utc": "2026-12-07T10:33:30.130063+00:00",
+    "duracao_segundos": 1.07,
     "metricas_gerais": {
         "registros_entrada": 48941,
         "registros_saida": 48941,

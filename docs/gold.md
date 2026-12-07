@@ -1,202 +1,102 @@
-# Camada Gold
+# Especificação Técnica e Regras de Negócio — Camada Gold
 
-## 1. Objetivo
+## 1. Identificação
 
-A camada Gold é responsável pelo enriquecimento analítico e pela agregação dos dados tratados na camada Silver, disponibilizando informações estruturadas para o dashboard interativo.
+- **Projeto:** Projeto Integrador — Group IV
+- **Arquitetura:** Medallion
+- **Camada:** Gold (`data/gold/multidimensional/gold_ANO.parquet`)
+- **Sprint:** 03
+- **Responsável:** PJ
+- **Prioridade:** P0
+- **Dependências:** S3-01, Camada Silver (`srag_ANO.parquet`) e Orquestrador (`pipeline.py`)
+- **Status:** Documentado e alinhado ao contrato multidimensional, aguardando ratificação final da equipe.
 
-O objetivo é demonstrar conceitos de engenharia de dados, priorizando integridade, rastreabilidade, eficiência e reprodutibilidade.
+---
 
-## 2. Arquitetura
+## 2. Premissas Metodológicas e Governança de Dados
 
-A Gold utiliza uma tabela multidimensional agregada como estrutura analítica principal. Agregações específicas para consultas frequentes são uma possibilidade futura, condicionada à identificação de gargalos no dashboard.
+Para garantir rigor epidemiológico e evitar interpretações distorcidas nas visualizações (Streamlit), todas as agregações e consultas sobre a camada Gold obedecem às seguintes premissas obrigatórias:
 
-Os arquivos são armazenados no formato Parquet, separados por ano de origem.
+1. **Unidade de Análise (Fichas vs. Indivíduos):** Os contadores representam **fichas de notificação individual** registradas no SIVEP-Gripe, e não necessariamente pessoas únicas (um mesmo indivíduo pode possuir múltiplas notificações ao longo do período ou em reinternações).
+2. **Período Parcial de 2026:** Os registros referentes a `ano_fonte = 2026` representam um ano epidemiológico **em curso/parcial**, sujeitos a atrasos de digitação e revisões retrospectivas de desfecho (`evolucao`) e diagnóstico (`classificacao_final`).
+3. **Referência Temporal Única (Regra Anti-Duplicidade):**
+   - Cada arquivo `gold_ANO.parquet` armazena os mesmos registros consolidados sob duas perspectivas temporais na coluna `tipo_referencia`: `"Sintomas"` (baseada em `data_primeiros_sintomas`) e `"Notificação"` (baseada em `data_notificacao`).
+   - **Regra crítica:** Toda consulta ou cálculo de indicador **deve filtrar exatamente uma referência** (`tipo_referencia == "Sintomas"` ou `tipo_referencia == "Notificação"`). Somar ambas duplicará todas as métricas.
+4. **Agregação Pré-Calculada (`SUM` vs. `COUNT`):** Cada linha da Gold multidimensional representa um cubo pré-agregado. Os totais devem ser obtidos via soma das colunas de métricas (`df["total_registros"].sum()`), e nunca via contagem de linhas (`len(df)`).
+5. **Tratamento de Desconhecidos (`"Ignorado"` vs. `null`) e Denominadores:**
+   - Valores desconhecidos não são imputados e permanecem explicitados nas dimensões (`"Ignorado"` ou categorias explícitas de não informado) e nos denominadores das taxas.
 
-## 3. Contrato de dados
+---
 
-| Coluna | Tipo | Categoria |
+## 3. Contrato da Tabela Multidimensional (`gold_ANO.parquet`)
+
+### 3.1. Dimensões
+
+| Coluna | Tipo | Descrição / Regra de Mapeamento |
 |---|---|---|
-| data_referencia | date32 | Dimensão |
-| tipo_referencia | string | Dimensão |
-| uf_notificacao | string | Dimensão |
-| classificacao_final | string | Dimensão |
-| faixa_etaria | string | Dimensão |
-| sexo | string | Dimensão |
-| ano_fonte | int16 | Dimensão |
-| total_registros | int64 | Métrica |
-| total_hospitalizacoes | int64 | Métrica |
-| total_uti | int64 | Métrica |
-| total_obitos | int64 | Métrica |
+| `data_referencia` | `date32` | Data de referência temporal (`data_primeiros_sintomas` ou `data_notificacao`). |
+| `tipo_referencia` | `string` | Eixo temporal selecionado: `"Sintomas"` ou `"Notificação"`. |
+| `uf_notificacao` | `string` | Sigla da UF de notificação (ou categoria explícita para desconhecidos). |
+| `classificacao_final` | `string` | Diagnóstico etiológico oficial SIVEP-Gripe (explicitando desconhecidos). |
+| `faixa_etaria` | `string` | Agrupamento etário padronizado derivado de `idade_anos` (explicitando idade ausente/inválida). |
+| `sexo` | `string` | `"Masculino"`, `"Feminino"`, `"Ignorado"` ou desconhecido explicitado. |
+| `ano_fonte` | `int16` | Ano de referência do lote original (`2019` a `2026`). |
 
-## 4. Dimensão temporal
+### 3.2. Métricas Pré-Agregadas
 
-A granularidade da Gold é diária, permitindo agrupamentos diários, mensais e anuais no dashboard.
+| Coluna | Regra de Origem na Silver | Descrição |
+|---|---|---|
+| `total_registros` | $\text{COUNT}(*)$ no grupo | Quantidade total de fichas notificadas no recorte dimensional. |
+| `total_hospitalizacoes` | $\text{COUNT}(\text{hospitalizacao} = \text{"Sim"})$ | Quantidade de fichas com internação hospitalar confirmada (`"Sim"`). |
+| `total_uti` | $\text{COUNT}(\text{internacao\_uti} = \text{"Sim"})$ | Quantidade de fichas com internação em UTI confirmada (`"Sim"`). |
+| `total_obitos` | $\text{COUNT}(\text{evolucao} = \text{"Óbito"})$ | Quantidade de óbitos por SRAG (**exclui** `"Óbito por outras causas"`). |
 
-O usuário poderá alternar entre a data dos primeiros sintomas e a data de notificação.
+---
 
-As duas referências temporais são agregadas separadamente. Suas métricas não deverão ser somadas entre si, evitando a dupla contagem dos registros.
+## 4. Fórmulas dos Indicadores Analíticos
 
-O ano de origem do arquivo é preservado independentemente do ano da data de referência.
+Após aplicar o filtro obrigatório de `tipo_referencia` (e eventuais filtros de ano, UF ou etiologia), os indicadores são calculados como:
 
-## 5. Faixas etárias
+### 4.1. Contagens Absolutas
+- **Total de Registros Filtrados ($N_{\text{total}}$):**
+  $$N_{\text{total}} = \sum \text{total\_registros}$$
+- **Hospitalizações (`Sim`):**
+  $$N_{\text{hosp}} = \sum \text{total\_hospitalizacoes}$$
+- **Internações em UTI (`Sim`):**
+  $$N_{\text{uti}} = \sum \text{total\_uti}$$
+- **Óbitos por SRAG (excluindo outras causas):**
+  $$N_{\text{obitos}} = \sum \text{total\_obitos}$$
 
-As faixas são derivadas da coluna idade_anos da Silver.
+### 4.2. Proporção de Hospitalizações
+$$\text{Proporção de Hospitalizações (\%)} = \left( \frac{\sum \text{total\_hospitalizacoes}}{\sum \text{total\_registros}} \right) \times 100$$
+- **Denominador:** Total de registros filtrados ($\sum \text{total\_registros}$) na referência temporal ativa, explicitando que o universo inclui registros com status de hospitalização desconhecido (`"Ignorado"` ou `null`).
 
-| Faixa etária | Intervalo |
-|---|---|
-| Menores de 1 ano | 0 ≤ idade < 1 |
-| 1–4 anos | 1 ≤ idade < 5 |
-| 5–9 anos | 5 ≤ idade < 10 |
-| 10–19 anos | 10 ≤ idade < 20 |
-| 20–39 anos | 20 ≤ idade < 40 |
-| 40–59 anos | 40 ≤ idade < 60 |
-| 60–79 anos | 60 ≤ idade < 80 |
-| 80 anos ou mais | idade ≥ 80 |
+### 4.3. Distribuições (Etiológica, Etária e por UF)
+Para cada categoria $c$ da dimensão analisada (`classificacao_final`, `faixa_etaria` ou `uf_notificacao`):
+$$\text{Participação}_c\text{ (\%)} = \left( \frac{\sum_{i \in c} \text{total\_registros}_i}{\sum \text{total\_registros}} \right) \times 100$$
+- Registros com dimensões nulas na Silver são agrupados em categorias explícitas de desconhecidos para preservar a transparência do denominador e garantir soma igual a $100\%$.
 
-Registros sem idade analítica válida são preservados em uma categoria explícita de informação desconhecida.
+---
 
-## 6. Métricas e indicadores
+## 5. Exemplos Práticos de Cálculo
 
-- Total de registros: contagem dos registros da Silver.
-- Hospitalizações: registros com hospitalizacao igual a Sim.
-- Internações em UTI: registros com internacao_uti igual a Sim.
-- Óbitos registrados: registros com evolucao igual a Óbito, excluindo óbitos por outras causas.
-- Proporção de hospitalizações: total de hospitalizações dividido pelo total de registros filtrados, multiplicado por 100.
-- Distribuição etiológica: total de registros por classificação final.
-- Distribuição etária: total de registros por faixa etária.
-- Distribuição geográfica: total de registros por UF de notificação.
+### 5.1. Exemplo Didático (Recorte Fictício de 10 Fichas — 2025 / RS)
 
-As proporções devem ser calculadas após a aplicação dos filtros no dashboard.
+Considere um recorte filtrado para `tipo_referencia == "Notificação"`, `ano_fonte == 2025` e `uf_notificacao == "RS"`, totalizando **$10$ fichas** (notificações, não pessoas únicas):
 
-## 7. Tratamento de informações desconhecidas
+- **Hospitalizações (`Sim`):** `6` fichas (`1` `"Ignorado"` e `1` `null` explicitados como desconhecidos).
+- **Proporção de Hospitalizações:** $\frac{6}{10} \times 100 = \mathbf{60,0\%}$ (Denominador: $N_{\text{total}} = 10$).
+- **Internações em UTI (`Sim`):** `2` fichas.
+- **Evolução Óbito (SRAG):** `2` fichas (excluindo `1` ficha classificada como `"Óbito por outras causas"`).
+- **Distribuição Etiológica:** `COVID-19` (`40%`), `Influenza` (`20%`), `SRAG não especificada` (`20%`), `Outros vírus respiratórios` (`10%`) e `Desconhecido/Não informado` (`10%`).
 
-Valores ausentes, ignorados ou inválidos são preservados conforme as informações disponíveis na Silver.
+### 5.2. Valores Reais de Referência (Base Consolidada 2019–2026)
 
-Informações desconhecidas não são interpretadas como respostas negativas. Nenhum registro é descartado exclusivamente pela ausência de uma dimensão analítica.
+Na execução real de validação da camada Gold multidimensional (referência: atualização de 05/12/2026, utilizando uma única `tipo_referencia` sem filtros adicionais), os indicadores consolidados apresentam os seguintes valores de referência:
 
-## 8. Organização dos arquivos
-
-A estrutura implementada, relativa à raiz da base original ou da versão ativa, é:
-
-```text
-data/gold/
-└── multidimensional/
-    ├── gold_2019.parquet
-    ├── ...
-    └── gold_2026.parquet
-metadata/
-├── gold_2019.json
-├── ...
-├── gold_2026.json
-└── gold_consolidado.json
-```
-
-Os arquivos são separados por ano de origem. Não há dependência de tabelas específicas temporais, etiológicas, geográficas ou etárias: essas consultas utilizam a tabela multidimensional. A criação de agregações adicionais permanece condicionada aos resultados dos testes do dashboard.
-
-## 9. Estratégia de processamento
-
-O processamento é realizado no notebook `03_gold.ipynb`, utilizando os arquivos Parquet e os metadados produzidos pela Silver.
-
-São utilizados Pandas e PyArrow para leitura, enriquecimento, agregação, validação e armazenamento dos dados.
-
-## 10. Validação
-
-A validação da implementação considera:
-
-- Integridade dos arquivos de entrada.
-- Compatibilidade com o contrato da Silver.
-- Preservação das contagens para cada referência temporal.
-- Consistência das métricas agregadas.
-- Validade das dimensões.
-- Preservação da rastreabilidade.
-- Compatibilidade com o esquema da Gold.
-
-A equivalência com agregações específicas deverá ser verificada caso sejam implementadas futuramente.
-
-## 11. Atualização incremental
-
-O orquestrador `pipeline.py` identifica alterações nas fontes oficiais e seleciona os anos afetados para processamento nas três camadas. A Gold agrega somente as saídas Silver desses anos. Os demais arquivos são preservados na nova versão, e os metadados consolidados são reconstruídos.
-
-O processamento ocorre em um workspace isolado. Após a validação física dos arquivos e das contagens, o manifesto `active.json` é substituído atomicamente para ativar a nova versão. A versão anterior permanece disponível. A integração do mecanismo de atualização sob demanda ao dashboard ainda está pendente de validação. Consulte [a documentação do orquestrador](pipeline.md).
-
-## 12. Resultados e desempenho
-
-Os resultados de geração e os benchmarks abaixo referem-se à base original, anterior à atualização incremental.
-
-O processamento multidimensional foi realizado sobre
-os oito arquivos anuais da camada Silver, abrangendo
-o período de 2019 a 2026.
-
-| Indicador | Resultado |
-|---|---:|
-| Arquivos processados | 8 |
-| Registros de entrada | 4.694.883 |
-| Linhas agregadas | 2.210.092 |
-| Dimensões | 7 |
-| Métricas | 4 |
-| Armazenamento Silver | 29,00 MiB |
-| Armazenamento Gold | 10,50 MiB |
-| Redução de armazenamento | 63,80% |
-| Redução de linhas após agregação | 76,46% |
-| Tempo acumulado de geração | 7,3963 s |
-
-A redução de linhas considera as duas referências
-temporais antes da agregação.
-
-### 12.1. Desempenho das consultas
-
-Cada cenário foi executado cinco vezes sobre os dados
-carregados em memória.
-
-| Cenário | Tempo mediano |
-|---|---:|
-| Agrupamento diário | 115,64 ms |
-| Agrupamento mensal | 113,26 ms |
-| Agrupamento anual | 103,34 ms |
-| Filtros combinados | 35,09 ms |
-
-Os testes demonstraram desempenho satisfatório da
-tabela multidimensional nos cenários avaliados.
-
-As medições não incluem a renderização dos gráficos
-nem o tempo de resposta completo do Streamlit.
-
-### 12.2. Decisão arquitetural
-
-Com base nos resultados experimentais, optou-se pela
-utilização inicial da tabela multidimensional como
-estrutura analítica principal.
-
-A implementação de agregações específicas ficou
-condicionada à identificação de gargalos durante
-os testes de desempenho do dashboard.
-
-Essa decisão reduz a complexidade do pipeline,
-evita redundância e facilita a atualização incremental.
-
-### 12.3. Primeira atualização incremental
-
-A execução real em 5 de dezembro de 2026 reprocessou os anos de 2025 e 2026 e preservou 2019 a 2024. Os indicadores consolidados, considerando a referência temporal `Sintomas`, foram:
-
-| Indicador | Base original | Base atualizada | Diferença |
+| Indicador | Base Inicial (Snapshot S2) | Base Atualizada (05/12/2026) | Proporção sobre Total (Atualizada) |
 |---|---:|---:|---:|
-| Registros | 4.694.883 | 4.703.866 | +8.983 |
-| Hospitalizações | 4.461.948 | 4.470.308 | +8.360 |
-| Internações em UTI | 1.325.980 | 1.328.344 | +2.364 |
-| Óbitos por SRAG (evolução `Óbito`) | 937.415 | 937.823 | +408 |
-
-As diferenças são alterações entre versões dos arquivos, não contagens de eventos necessariamente ocorridos entre as coletas. A nova consulta às fontes não identificou outras alterações.
-
-O volume de coleta incremental informado pelo inventário HTTP foi de 640,57 MiB, contra aproximadamente 4,70 GiB para uma coleta integral (economia estimada de 86,7% na transferência dos CSVs). Seis dos oito anos dispensaram reprocessamento.
-
-Os benchmarks da base original não foram reaproveitados como medições da nova versão. O relatório `gold_consolidado.json` da versão publicada sinaliza que não foram executados novos benchmarks. Os valores atuais de armazenamento, quantidade de linhas agregadas e duração de geração devem ser consultados nos metadados da versão ativa.
-
-## 13. Limitações
-
-Os indicadores representam registros de SRAG, não necessariamente indivíduos únicos.
-
-A dimensão geográfica representa a UF de notificação, não necessariamente a UF de residência.
-
-Os dados do ano corrente podem estar incompletos.
-
-A atualização depende da disponibilização dos arquivos pela fonte oficial e não caracteriza um sistema de monitoramento em tempo real.
+| **Total de Registros** (`total_registros`) | 4.694.883 | 4.703.866 | 100,00% |
+| **Hospitalizações** (`total_hospitalizacoes`) | 4.461.948 | 4.470.308 | 95,03% |
+| **Internações em UTI** (`total_uti`) | 1.325.980 | 1.328.344 | 28,24% |
+| **Óbitos por SRAG** (`total_obitos`) | 937.415 | 937.823 | 19,94% |
