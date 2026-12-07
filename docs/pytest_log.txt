@@ -1,0 +1,15 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Pedro\Documents\R0Z01-Projeto-3-Projeto-integrador---Group-IV\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Pedro\Documents\R0Z01-Projeto-3-Projeto-integrador---Group-IV
+plugins: anyio-4.16.0, platformdirs-4.14.5
+collecting ... collected 6 items
+
+tests/test_gold.py::test_gold_rules_against_doc_example PASSED           [ 16%]
+tests/test_gold.py::test_real_gold_files_not_empty SKIPPED (Saφdas d...) [ 33%]
+tests/test_silver.py::test_contract_with_synthetic_data PASSED           [ 50%]
+tests/test_silver.py::test_bronze_files_intact PASSED                    [ 66%]
+tests/test_silver.py::test_metadata_hashes_match_bronze PASSED           [ 83%]
+tests/test_silver.py::test_real_silver_parquets[NOTSET] SKIPPED (Arq...) [100%]
+
+======================== 4 passed, 2 skipped in 1.18s =========================
